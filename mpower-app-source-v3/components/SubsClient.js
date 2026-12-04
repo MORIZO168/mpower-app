@@ -71,7 +71,7 @@ export default function SubsClient({ teams: initial = [], configured, error }) {
           <div className="md:col-span-3"><label className="block text-[11px] text-[#6e6e73] mb-1">หมายเหตุ</label><input className={inCls} value={f.Note} onChange={(e) => upd("Note", e.target.value)} /></div>
         </div>
         <div className="flex items-center gap-3 mt-3">
-          <button onClick={add} disabled={busy} className="bg-[#F5821F] text-white rounded-lg px-5 py-2 text-sm font-semibold disabled:opacity-50">{busy ? "กำลังบันทึก…" : "+ เพิ่มทีม"}</button>
+          <button onClick={add} disabled={busy} className="bg-[#B9ED3D] text-[#0E1F31] rounded-lg px-5 py-2 text-sm font-semibold disabled:opacity-50">{busy ? "กำลังบันทึก…" : "+ เพิ่มทีม"}</button>
           {msg && <span className={`text-sm ${msg.t === "ok" ? "text-[#1a7d3a]" : "text-[#c0392b]"}`}>{msg.m}</span>}
         </div>
       </div>
@@ -101,7 +101,7 @@ export default function SubsClient({ teams: initial = [], configured, error }) {
                       </div>
                     ) : (
                       <button onClick={() => { setEditId(t.Team_ID); setEditVal(t.User_Email || ""); }} className="text-left">
-                        {t.User_Email ? <span className="text-[#1a7d3a]">{t.User_Email}</span> : <span className="text-[#F5821F] underline">+ ผูกอีเมล</span>}
+                        {t.User_Email ? <span className="text-[#1a7d3a]">{t.User_Email}</span> : <span className="text-[#0E1F31] underline">+ ผูกอีเมล</span>}
                       </button>
                     )}
                   </td>

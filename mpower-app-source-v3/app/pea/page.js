@@ -21,7 +21,7 @@ export default function PeaPage() {
         right={<Pill tone="mut">งาน {JOB.id}</Pill>} />
 
       <div className="card p-5 mb-4">
-        <div className="font-semibold text-[#1a3c6e] mb-3">สรุปคำขอ (ดึงจากข้อมูลงานอัตโนมัติ)</div>
+        <div className="font-semibold text-[#0E1F31] mb-3">สรุปคำขอ (ดึงจากข้อมูลงานอัตโนมัติ)</div>
         <table className="w-full text-sm">
           <tbody>
             <Row k="ผู้ขอ" v={JOB.customer} />
@@ -35,11 +35,11 @@ export default function PeaPage() {
       </div>
 
       <div className="card p-5 mb-4">
-        <div className="font-semibold text-[#1a3c6e] mb-3">เอกสารที่ต้องแนบ</div>
+        <div className="font-semibold text-[#0E1F31] mb-3">เอกสารที่ต้องแนบ</div>
         <div className="space-y-2">
           {DOCS.map((d, i) => (
             <label key={i} className="flex items-center gap-3 text-sm">
-              <input type="checkbox" defaultChecked={i < 5} className="w-4 h-4 accent-[#1a3c6e]" />
+              <input type="checkbox" defaultChecked={i < 5} className="w-4 h-4 accent-[#0E1F31]" />
               <span>{d}</span>
             </label>
           ))}
@@ -48,7 +48,7 @@ export default function PeaPage() {
       </div>
 
       <div className="flex items-center gap-3">
-        <button className="bg-[#1a3c6e] text-white rounded-lg px-6 py-2.5 text-sm font-semibold">รวมชุดเอกสาร PDF</button>
+        <button className="bg-[#0E1F31] text-white rounded-lg px-6 py-2.5 text-sm font-semibold">รวมชุดเอกสาร PDF</button>
         <span className="text-xs text-[#8593a8]">สร้างไฟล์รวม + แบบฟอร์มกรอกอัตโนมัติ (ต่อจริงเฟสถัดไป)</span>
       </div>
     </div>

@@ -18,7 +18,7 @@ export default function ForecastPage() {
 
       <div className="grid md:grid-cols-2 gap-4">
         <div className="card p-5">
-          <div className="font-semibold mb-1 text-[#1a3c6e]">กรวยขายเดือนนี้ ({m.month})</div>
+          <div className="font-semibold mb-1 text-[#0E1F31]">กรวยขายเดือนนี้ ({m.month})</div>
           <div className="flex items-center gap-3 my-3">
             <span className="w-20 text-sm text-[#5a6a86]">A-Card</span>
             <div className="h-6 rounded-md bg-[#378ADD]" style={{ width: "100%" }} />
@@ -43,13 +43,13 @@ export default function ForecastPage() {
         </div>
 
         <div className="card p-5">
-          <div className="font-semibold mb-1 text-[#1a3c6e]">พยากรณ์เดือนหน้า</div>
+          <div className="font-semibold mb-1 text-[#0E1F31]">พยากรณ์เดือนหน้า</div>
           <p className="text-xs text-[#8593a8] mb-3">เลื่อนจำนวน lead ที่คาดว่าจะเข้า</p>
 
           <div className="flex items-center gap-3 mb-4">
             <label className="text-sm text-[#5a6a86] w-28">A-Card คาดการณ์</label>
             <input type="range" min="60" max="220" step="1" value={leads}
-              onChange={(e) => setLeads(+e.target.value)} className="flex-1 accent-[#1a3c6e]" />
+              onChange={(e) => setLeads(+e.target.value)} className="flex-1 accent-[#0E1F31]" />
             <span className="w-10 text-right font-semibold">{leads}</span>
           </div>
 
@@ -63,11 +63,11 @@ export default function ForecastPage() {
       </div>
 
       <div className="card p-5 mt-4">
-        <div className="font-semibold mb-3 text-[#1a3c6e]">A-Card ย้อนหลัง 6 เดือน</div>
+        <div className="font-semibold mb-3 text-[#0E1F31]">A-Card ย้อนหลัง 6 เดือน</div>
         <div className="flex items-end gap-3 h-40">
           {FUNNEL.map((x) => (
             <div key={x.month} className="flex-1 flex flex-col items-center gap-1">
-              <div className="w-full bg-[#4da3ff] rounded-t" style={{ height: (x.acard / maxA * 130) + "px" }} title={x.acard} />
+              <div className="w-full bg-[#6F93B5] rounded-t" style={{ height: (x.acard / maxA * 130) + "px" }} title={x.acard} />
               <span className="text-[11px] text-[#8593a8]">{x.month.slice(5)}</span>
             </div>
           ))}

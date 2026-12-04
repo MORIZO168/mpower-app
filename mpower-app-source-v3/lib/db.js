@@ -50,6 +50,13 @@ const REG = {
     ["Commissioning_Pass","commissioning_pass"],["Rework","rework"],["Customer_Rating","customer_rating"],["Note","note"],
     // ฟิลด์สำหรับ SLD / ยื่นขนานไฟ (portal)
     ["Sellback_Mode","sellback_mode"],["Main_Breaker_A","main_breaker_a"],["Combiner_Breaker_A","combiner_breaker_a"],["Battery_kWh","battery_kwh"],
+    // ผลสำรวจหน้างาน (sql/schema_v3_survey.sql)
+    ["Survey_Date","survey_date"],["Survey_By","survey_by"],["Phone_LINE","phone_line"],["GPS","gps"],["Address","address"],
+    ["Building_Type","building_type"],["Utility","utility"],["Meter_Size","meter_size"],["Roof_Type","roof_type"],
+    ["Roof_Direction","roof_direction"],["Roof_Tilt","roof_tilt"],["Bill_Monthly_THB","bill_monthly_thb"],["Units_Monthly_kWh","units_monthly_kwh"],
+    ["DC_Cable_m","dc_cable_m"],["AC_Cable_m","ac_cable_m"],["MDB_to_Meter_m","mdb_to_meter_m"],["Inverter_Spot","inverter_spot"],
+    ["Battery_Spot","battery_spot"],["Grounding","grounding"],["Ground_Note","ground_note"],["MDB_Free_Slots","mdb_free_slots"],
+    ["Floors","floors"],["Site_Access","site_access"],["Shading","shading"],["WiFi","wifi"],["Site_Contact","site_contact"],["Survey_Note","survey_note"],
   ]},
   "Stock": { table: "stock", idHeader: "SKU", idCol: "sku", cols: [
     ["SKU","sku"],["Type","type"],["Model","model"],["Spec","spec"],["On_Hand","on_hand"],
@@ -142,6 +149,9 @@ function rowToDb(r, obj) {
   }
   return out;
 }
+
+// client service_role สำหรับ route ที่ต้องอัปโหลดไฟล์ (ฝั่ง server เท่านั้น)
+export function adminClient() { return db(); }
 
 export const HEADERS = (tab) => reg(tab).cols.map(([h]) => h);
 

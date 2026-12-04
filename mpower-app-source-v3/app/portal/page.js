@@ -38,7 +38,7 @@ export default function PortalHome() {
   return (
     <div className="max-w-2xl mx-auto px-4 py-5">
       <header className="flex items-center gap-2 mb-4">
-        <svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true"><g fill="#F5821F">
+        <svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true"><g fill="#0E1F31">
           <path d="M11 8 h13 l-4 12 h-13 z" /><path d="M27 8 h13 l-4 12 h-13 z" />
           <path d="M8 24 h13 l-4 12 h-13 z" /><path d="M24 24 h13 l-4 12 h-13 z" /></g></svg>
         <div className="leading-tight">
@@ -67,7 +67,7 @@ export default function PortalHome() {
             className="block bg-white rounded-2xl border border-[#e8e8ed] p-4 active:bg-[#fafafa]">
             <div className="flex items-center gap-2">
               <span className="text-[11px] text-[#6e6e73] font-mono">{j.job_id}</span>
-              <span className="ml-auto text-[11px] px-2 py-0.5 rounded-full bg-[#fff5ec] text-[#F5821F] font-medium">
+              <span className="ml-auto text-[11px] px-2 py-0.5 rounded-full bg-[#f1f8e0] text-[#0E1F31] font-medium">
                 {j.pea_status || "รอดำเนินการ"}
               </span>
             </div>

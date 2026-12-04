@@ -52,7 +52,7 @@ export default function FinanceEntry() {
         <div className="mt-4">
           <div className="flex gap-2 mb-3">
             {[["sale", "รายรับ (ขาย)"], ["purchase", "รายจ่าย (ซื้อ)"]].map(([v, l]) => (
-              <button key={v} onClick={() => setTab(v)} className={`text-[13px] px-3 py-1.5 rounded-lg border ${tab === v ? "bg-[#F5821F] text-white border-[#F5821F]" : "bg-white text-[#6e6e73] border-[#d2d2d7]"}`}>{l}</button>
+              <button key={v} onClick={() => setTab(v)} className={`text-[13px] px-3 py-1.5 rounded-lg border ${tab === v ? "bg-[#B9ED3D] text-[#0E1F31] border-[#0E1F31]" : "bg-white text-[#6e6e73] border-[#d2d2d7]"}`}>{l}</button>
             ))}
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
@@ -68,10 +68,10 @@ export default function FinanceEntry() {
           </div>
           <div className="flex items-center gap-4 mt-3 text-[13px] text-[#6e6e73]">
             <span>VAT 7%: <b className="text-[#1d1d1f]">{vat.toLocaleString()}</b></span>
-            <span>รวม VAT: <b className="text-[#F5821F]">{inc.toLocaleString()}</b></span>
+            <span>รวม VAT: <b className="text-[#0E1F31]">{inc.toLocaleString()}</b></span>
           </div>
           <div className="flex items-center gap-3 mt-3">
-            <button onClick={submit} disabled={busy} className="bg-[#F5821F] text-white rounded-lg px-5 py-2 text-sm font-semibold disabled:opacity-50">{busy ? "กำลังบันทึก…" : "บันทึก"}</button>
+            <button onClick={submit} disabled={busy} className="bg-[#B9ED3D] text-[#0E1F31] rounded-lg px-5 py-2 text-sm font-semibold disabled:opacity-50">{busy ? "กำลังบันทึก…" : "บันทึก"}</button>
             {msg && <span className={`text-sm ${msg.t === "ok" ? "text-[#1a7d3a]" : "text-[#c0392b]"}`}>{msg.m}</span>}
           </div>
         </div>

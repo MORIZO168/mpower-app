@@ -72,13 +72,13 @@ export default async function Dashboard() {
       {/* สรุปรอบ (AI) */}
       <div className="card p-4 mb-4" style={{ background: "linear-gradient(180deg,#fffaf4,#ffffff)" }}>
         <div className="flex items-center gap-2 mb-2">
-          <span className="w-6 h-6 rounded-lg bg-[#F5821F] text-white flex items-center justify-center text-xs font-bold">AI</span>
+          <span className="w-6 h-6 rounded-lg bg-[#B9ED3D] text-[#0E1F31] flex items-center justify-center text-xs font-bold">AI</span>
           <div className="font-semibold text-[#1d1d1f] text-sm">สรุปสิ่งที่ต้องโฟกัส</div>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-1.5">
           {brief.map((it, i) => (
             <div key={i} className="flex items-center gap-2 text-[13px]">
-              <span className={`w-2 h-2 rounded-full shrink-0 ${it.tone === "bad" ? "bg-[#c0392b]" : it.tone === "warn" ? "bg-[#F5821F]" : "bg-[#1a7d3a]"}`} />
+              <span className={`w-2 h-2 rounded-full shrink-0 ${it.tone === "bad" ? "bg-[#c0392b]" : it.tone === "warn" ? "bg-[#B9ED3D]" : "bg-[#1a7d3a]"}`} />
               <span className="text-[#1d1d1f]">{it.text}</span>
             </div>
           ))}
@@ -98,14 +98,14 @@ export default async function Dashboard() {
         <div className="lg:col-span-2 card p-5">
           <div className="flex items-center mb-4">
             <div className="font-semibold text-[#1d1d1f]">ภาพรวมไปป์ไลน์</div>
-            <Link href="/leads" className="ml-auto text-xs text-[#F5821F] font-semibold">จัดการ A-Card →</Link>
+            <Link href="/leads" className="ml-auto text-xs text-[#0E1F31] font-semibold">จัดการ A-Card →</Link>
           </div>
           <div className="space-y-2.5">
             {funnel.map((f) => (
               <Link key={f.label} href={f.href} className="flex items-center gap-3 group">
                 <span className="w-28 text-[12px] text-[#6e6e73] shrink-0 truncate group-hover:text-[#1d1d1f]">{f.label}</span>
                 <div className="flex-1 h-2 rounded-full bg-[#f0f0f2] overflow-hidden">
-                  <div className="h-full bg-[#F5821F]" style={{ width: (f.n / mx) * 100 + "%" }} />
+                  <div className="h-full bg-[#B9ED3D]" style={{ width: (f.n / mx) * 100 + "%" }} />
                 </div>
                 <span className="w-8 text-right text-[13px] font-semibold text-[#1d1d1f]">{f.n}</span>
               </Link>
@@ -113,7 +113,7 @@ export default async function Dashboard() {
           </div>
           {acard.length === 0 && (
             <div className="mt-4 text-[13px] text-[#6e6e73] bg-[#f5f5f7] rounded-xl p-3">
-              ยังไม่มีลีดในระบบ — เริ่มที่ <Link href="/leads" className="text-[#F5821F] font-medium">เพิ่ม A-Card ใหม่</Link> หรือรับจากบูธ/สแกน QR
+              ยังไม่มีลีดในระบบ — เริ่มที่ <Link href="/leads" className="text-[#0E1F31] font-medium">เพิ่ม A-Card ใหม่</Link> หรือรับจากบูธ/สแกน QR
             </div>
           )}
         </div>

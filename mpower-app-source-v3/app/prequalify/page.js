@@ -94,7 +94,7 @@ export default function PreQualifyPage() {
             key={i}
             data-h={i}
             onPointerDown={onDown(i)}
-            className={"flex-1 h-8 rounded-[3px] flex items-center justify-center text-[9px] cursor-pointer " + (on ? "bg-[#F5821F] text-white" : "bg-[#eef0f2] text-[#c7c9cd]")}
+            className={"flex-1 h-8 rounded-[3px] flex items-center justify-center text-[9px] cursor-pointer " + (on ? "bg-[#B9ED3D] text-[#0E1F31]" : "bg-[#eef0f2] text-[#c7c9cd]")}
           >
             {i}
           </div>
@@ -174,7 +174,7 @@ export default function PreQualifyPage() {
             <div className="flex flex-wrap gap-2 mb-3">
               {AC_PRESETS.map((b) => (
                 <button key={b} onClick={() => setRows((s) => [...s, acRow(b)])}
-                  className="text-[13px] px-3 py-1.5 rounded-lg border border-[#ffd9b8] bg-[#fff8f1] text-[#F5821F] font-semibold">{b.toLocaleString()} BTU</button>
+                  className="text-[13px] px-3 py-1.5 rounded-lg border border-[#ffd9b8] bg-[#fff8f1] text-[#0E1F31] font-semibold">{b.toLocaleString()} BTU</button>
               ))}
             </div>
             <div className="text-[12px] text-[#6e6e73] mb-2">+ เพิ่มเครื่องใช้ไฟฟ้า</div>
@@ -187,7 +187,7 @@ export default function PreQualifyPage() {
                   </optgroup>
                 ))}
               </select>
-              <button onClick={addApp} className="bg-[#F5821F] text-white rounded-lg px-4 py-1.5 text-sm font-semibold shrink-0">เพิ่ม</button>
+              <button onClick={addApp} className="bg-[#B9ED3D] text-[#0E1F31] rounded-lg px-4 py-1.5 text-sm font-semibold shrink-0">เพิ่ม</button>
             </div>
           </div>
         </div>
@@ -198,7 +198,7 @@ export default function PreQualifyPage() {
             <div className="text-[11px] text-[#a1a1a6] mb-3">เส้นส้ม = ผลิตจากแดด (โค้งระฆัง) · เส้นดำ = การใช้ไฟของคุณ · ตรงที่ซ้อนกัน = ใช้แดดตรง</div>
             <LoadProfileChart hours={rec.h} kwp={rec.kwp} height={140} />
             <div className="grid grid-cols-3 gap-2 mt-3 text-center">
-              <div className="bg-[#fff8f1] rounded-lg p-2"><div className="text-[10px] text-[#6e6e73]">กลางวัน 9–16</div><div className="font-bold text-[#F5821F]">{fmt(rec.dayLoad)}</div></div>
+              <div className="bg-[#fff8f1] rounded-lg p-2"><div className="text-[10px] text-[#6e6e73]">กลางวัน 9–16</div><div className="font-bold text-[#0E1F31]">{fmt(rec.dayLoad)}</div></div>
               <div className="bg-[#f5f5f7] rounded-lg p-2"><div className="text-[10px] text-[#6e6e73]">นอกเวลาแดด</div><div className="font-bold text-[#1d1d1f]">{fmt(rec.offLoad)}</div></div>
               <div className="bg-[#f5f5f7] rounded-lg p-2"><div className="text-[10px] text-[#6e6e73]">กลางคืน</div><div className="font-bold text-[#1d1d1f]">{fmt(rec.nightLoad)}</div></div>
             </div>
@@ -208,7 +208,7 @@ export default function PreQualifyPage() {
             <div className="font-semibold text-[#1d1d1f] mb-3">ระบบที่แนะนำ</div>
             <div className="space-y-3">
               <div className="bg-[#fff8f1] rounded-xl p-3 border border-[#ffe4cc]">
-                <div className="text-2xl font-bold text-[#F5821F]">{fmt2(rec.kwp)} kWp</div>
+                <div className="text-2xl font-bold text-[#0E1F31]">{fmt2(rec.kwp)} kWp</div>
                 <div className="text-[12px] text-[#6e6e73]">{rec.panels} แผง × {PANEL_W}W · ผลิต ~{fmt(rec.dailyProd)} kWh/วัน</div>
               </div>
               <div>

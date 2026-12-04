@@ -4,7 +4,7 @@
 // band ค่าเริ่มต้น: day(กลางวัน) / eve(หัวค่ำ) / night(กลางคืน)
 
 export const BANDS = {
-  day: { label: "กลางวัน 09–16 น.", note: "โซลาร์จ่ายตรง", tone: "#F5821F" },
+  day: { label: "กลางวัน 09–16 น.", note: "โซลาร์จ่ายตรง", tone: "#0E1F31" },
   eve: { label: "หัวค่ำ 16–22 น.", note: "แบต/กริด", tone: "#6e6e73" },
   night: { label: "กลางคืน 22–09 น.", note: "แบต/กริด", tone: "#1d1d1f" },
 };

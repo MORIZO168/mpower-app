@@ -53,7 +53,7 @@ export default function AssistantPage() {
     <div className="p-6 max-w-3xl mx-auto flex flex-col" style={{ minHeight: "calc(100vh - 3.5rem)" }}>
       <div className="mb-3">
         <h1 className="text-xl font-bold text-[#1d1d1f]">ผู้ช่วยหลังบ้าน (AI Assistant)</h1>
-        <p className="text-sm text-[#6e6e73] mt-0.5">คุยกับคุณ ดึงข้อมูลจากระบบ ร่างงานให้ — <span className="text-[#F5821F]">โหมด demo · รอต่อสมอง Claude</span></p>
+        <p className="text-sm text-[#6e6e73] mt-0.5">คุยกับคุณ ดึงข้อมูลจากระบบ ร่างงานให้ — <span className="text-[#0E1F31]">โหมด demo · รอต่อสมอง Claude</span></p>
       </div>
 
       <div className="card flex-1 p-4 overflow-y-auto space-y-3">
@@ -77,7 +77,7 @@ export default function AssistantPage() {
         <input value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => e.key === "Enter" && send()}
           placeholder="พิมพ์คำถามถึงผู้ช่วย…"
           className="flex-1 px-4 py-2.5 border border-[#d2d2d7] rounded-full text-sm bg-white" />
-        <button onClick={() => send()} className="bg-[#F5821F] text-white rounded-full px-5 py-2.5 text-sm font-semibold shrink-0">ส่ง</button>
+        <button onClick={() => send()} className="bg-[#B9ED3D] text-[#0E1F31] rounded-full px-5 py-2.5 text-sm font-semibold shrink-0">ส่ง</button>
       </div>
       <p className="text-[11px] text-[#a1a1a6] mt-2">* ทุกงานที่ต้องส่งออก (ตอบลูกค้า/ส่งใบเสนอ/นัดคิว) ผู้ช่วยจะร่างให้ก่อน แล้วคุณกดอนุมัติเท่านั้น</p>
     </div>

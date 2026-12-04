@@ -167,7 +167,7 @@ export default function ServiceClient({ sites = [], configured, error, sample })
       <div className="max-w-5xl mx-auto px-6 py-10">
         <div className="mb-6">
           <div className="flex items-center gap-2">
-            <div className="text-[13px] text-[#F5821F] font-semibold tracking-wide">M POWER · บริการหลังการขาย</div>
+            <div className="text-[13px] text-[#0E1F31] font-semibold tracking-wide">M POWER · บริการหลังการขาย</div>
             <span className={"ml-auto text-[11px] px-2 py-0.5 rounded-full " + (canWrite ? TONE.ok : TONE.warn)}>{canWrite ? "เชื่อมข้อมูลแล้ว" : sample ? "โหมดตัวอย่าง" : "ยังไม่เชื่อมข้อมูล"}</span>
           </div>
           <h1 className="text-4xl md:text-5xl font-bold text-[#1d1d1f] tracking-tight mt-2 leading-tight">ดูแลลูกค้า {o.count} ไซต์</h1>
@@ -184,7 +184,7 @@ export default function ServiceClient({ sites = [], configured, error, sample })
         </div>
 
         <div className="bg-white rounded-2xl border border-[#ececed] p-5 mb-10">
-          <button onClick={() => setOpen((v) => !v)} className="bg-[#F5821F] text-white rounded-lg px-4 py-2 text-sm font-semibold">{open ? "ปิดฟอร์ม" : "+ เพิ่มไซต์ที่ติดตั้ง"}</button>
+          <button onClick={() => setOpen((v) => !v)} className="bg-[#B9ED3D] text-[#0E1F31] rounded-lg px-4 py-2 text-sm font-semibold">{open ? "ปิดฟอร์ม" : "+ เพิ่มไซต์ที่ติดตั้ง"}</button>
           {open && (
             <div className="mt-4">
               {!canWrite && <div className="text-[12px] text-[#b7791f] mb-3">ต้องเชื่อมฐานข้อมูลก่อน ถึงจะบันทึกได้</div>}

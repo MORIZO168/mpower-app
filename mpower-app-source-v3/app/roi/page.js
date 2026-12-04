@@ -111,7 +111,7 @@ export default function RoiPage() {
           <div className="card p-5">
             <div className="flex items-center mb-3">
               <div className="font-semibold text-[#1d1d1f]">Annual Production รายเดือน (kWh)</div>
-              <div className="ml-auto text-sm text-[#6e6e73]">รวม <b className="text-[#F5821F]">{annualProd.toLocaleString("th-TH")}</b> /ปี</div>
+              <div className="ml-auto text-sm text-[#6e6e73]">รวม <b className="text-[#0E1F31]">{annualProd.toLocaleString("th-TH")}</b> /ปี</div>
             </div>
             <div className="rounded-xl bg-[#f8f9fb] border border-[#eceef2] p-3 mb-3">
               <div className="text-[12px] font-medium text-[#1d1d1f] mb-2">ดึงอัตโนมัติจาก PVGIS (แทน OpenSolar)</div>
@@ -148,13 +148,13 @@ export default function RoiPage() {
                     <td className="text-right text-[#6e6e73]">{m.pm}</td>
                     <td className="text-right text-[#6e6e73]">{f1((m.solarToDay + m.battOut) * m.days)}</td>
                     <td className="text-right">{baht(m.saveFlat)}</td>
-                    <td className="text-right text-[#F5821F] font-medium">{baht(m.saveTou)}</td>
+                    <td className="text-right text-[#0E1F31] font-medium">{baht(m.saveTou)}</td>
                   </tr>
                 ))}
                 <tr className="font-semibold border-t border-[#ddd]">
                   <td className="py-1.5" colSpan={3}>รวมทั้งปี</td>
                   <td className="text-right">{baht(saveFlatYr)}</td>
-                  <td className="text-right text-[#F5821F]">{baht(saveTouYr)}</td>
+                  <td className="text-right text-[#0E1F31]">{baht(saveTouYr)}</td>
                 </tr>
               </tbody>
             </table>
@@ -174,7 +174,7 @@ export default function RoiPage() {
                 <div className="text-[12px] text-[#6e6e73]">ประหยัด/เดือน (เฉลี่ยปีแรก) · {f1(pctSave)}% ของบิล</div>
               </div>
               <div className="bg-[#fff8f1] rounded-xl p-3 border border-[#ffe4cc]">
-                <div className="text-2xl font-bold text-[#F5821F]">{payback ? f1(payback) : f1(simplePayback)} ปี</div>
+                <div className="text-2xl font-bold text-[#0E1F31]">{payback ? f1(payback) : f1(simplePayback)} ปี</div>
                 <div className="text-[12px] text-[#6e6e73]">คืนทุน (รวมค่าไฟขึ้น {f1(esc)}% + แผงเสื่อม {f1(deg)}%/ปี)</div>
               </div>
               <div className="bg-[#f5f5f7] rounded-xl p-3">
@@ -186,7 +186,7 @@ export default function RoiPage() {
 
           <div className="card p-5">
             <div className="font-semibold text-[#1d1d1f] mb-3 text-sm">เทียบ Flat vs TOU (ประหยัด/ปี)</div>
-            {[["Flat", saveFlatYr, "#6e6e73"], ["TOU", saveTouYr, "#F5821F"]].map(([lab, val, col]) => {
+            {[["Flat", saveFlatYr, "#6e6e73"], ["TOU", saveTouYr, "#0E1F31"]].map(([lab, val, col]) => {
               const mx = Math.max(saveFlatYr, saveTouYr) || 1;
               return (
                 <div key={lab} className="mb-2">

@@ -169,13 +169,13 @@ export default function QuotePage() {
           <Field label="ประกัน (ปี)"><select className={inCls} value={warranty} onChange={(e) => setWarranty(+e.target.value)}><option value={15}>15</option><option value={20}>20</option><option value={25}>25</option></select></Field>
         </div>
         <label className="flex items-center gap-2 text-sm text-[#1d1d1f] mt-3">
-          <input type="checkbox" checked={backup} onChange={(e) => setBackup(e.target.checked)} className="w-4 h-4 accent-[#F5821F]" />
+          <input type="checkbox" checked={backup} onChange={(e) => setBackup(e.target.checked)} className="w-4 h-4 accent-[#0E1F31]" />
           ต้องการ Backup ตอนไฟดับ (เพิ่ม Backup Box)
         </label>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4 pt-4 border-t border-[#f0f0f2]">
           <div className="bg-[#f5f5f7] rounded-lg p-3"><div className="text-lg font-bold text-[#1d1d1f]">{dcKwp.toFixed(2)}</div><div className="text-[11px] text-[#6e6e73]">DC kWp</div></div>
           <div className="bg-[#f5f5f7] rounded-lg p-3"><div className="text-lg font-bold text-[#1d1d1f]">{acKwac.toFixed(2)}</div><div className="text-[11px] text-[#6e6e73]">AC kWac</div></div>
-          <div className="bg-[#f5f5f7] rounded-lg p-3"><div className="text-lg font-bold text-[#F5821F]">{dcac.toFixed(2)}</div><div className="text-[11px] text-[#6e6e73]">DC/AC ratio</div></div>
+          <div className="bg-[#f5f5f7] rounded-lg p-3"><div className="text-lg font-bold text-[#0E1F31]">{dcac.toFixed(2)}</div><div className="text-[11px] text-[#6e6e73]">DC/AC ratio</div></div>
           <div className="bg-[#f5f5f7] rounded-lg p-3"><div className="text-lg font-bold text-[#1d1d1f]">{inv}</div><div className="text-[11px] text-[#6e6e73]">MI-1250 (ชุด)</div></div>
         </div>
       </div>
@@ -189,7 +189,7 @@ export default function QuotePage() {
               {bom.map((x, i) => (
                 <tr key={i} className="border-b border-[#f4f4f6]"><td className="py-1.5">{x.sku}<div className="text-[10px] text-[#a1a1a6]">{x.desc}</div></td><td className="text-right">{x.q}</td><td className="text-right text-[#6e6e73]">{int(x.p)}</td><td className="text-right">{int(x.q * x.p)}</td></tr>
               ))}
-              <tr className="font-semibold"><td className="py-1.5" colSpan={3}>รวมอุปกรณ์ Atmoce</td><td className="text-right text-[#F5821F]">{int(atmoceTotal)}</td></tr>
+              <tr className="font-semibold"><td className="py-1.5" colSpan={3}>รวมอุปกรณ์ Atmoce</td><td className="text-right text-[#0E1F31]">{int(atmoceTotal)}</td></tr>
             </tbody>
           </table>
         </div>
@@ -216,10 +216,10 @@ export default function QuotePage() {
             <Field label="ส่วนลด (฿ ก่อน VAT)"><input type="number" inputMode="numeric" step="100" className={inCls} value={discount} onChange={(e) => setDiscount(e.target.value)} /></Field>
           </div>
           <label className="flex items-center gap-2 text-sm text-[#1d1d1f]">
-            <input type="checkbox" checked={roundNet} onChange={(e) => setRoundNet(e.target.checked)} className="w-4 h-4 accent-[#F5821F]" />
+            <input type="checkbox" checked={roundNet} onChange={(e) => setRoundNet(e.target.checked)} className="w-4 h-4 accent-[#0E1F31]" />
             ปัดยอดรวมทั้งสิ้น (รวม VAT) เป็นเลขเน็ท หลักร้อย
           </label>
-          <div className="mt-3 text-xs text-[#6e6e73]">ต้นทุน ฿{costPerW.toFixed(2)}/W · ราคาขาย <b className="text-[#F5821F]">฿{perW.toFixed(2)}/W</b></div>
+          <div className="mt-3 text-xs text-[#6e6e73]">ต้นทุน ฿{costPerW.toFixed(2)}/W · ราคาขาย <b className="text-[#0E1F31]">฿{perW.toFixed(2)}/W</b></div>
         </div>
 
         <div className="card p-5">
@@ -234,7 +234,7 @@ export default function QuotePage() {
             <tr className="text-[#c0392b]"><td className="py-0.5">ส่วนลดพิเศษ</td><td className="text-right">{shownDiscount > 0 ? "-" + num(shownDiscount) : "-"}</td></tr>
             <tr className="font-medium"><td className="py-1">รวมราคา (ก่อน VAT)</td><td className="text-right">{num(preVat)}</td></tr>
             <tr><td className="py-0.5">VAT 7%</td><td className="text-right">{num(vat)}</td></tr>
-            <tr className="border-t border-[#1d1d1f] font-bold"><td className="py-1">รวมทั้งสิ้น</td><td className="text-right text-[#F5821F]">{int(grand)}</td></tr>
+            <tr className="border-t border-[#1d1d1f] font-bold"><td className="py-1">รวมทั้งสิ้น</td><td className="text-right text-[#0E1F31]">{int(grand)}</td></tr>
           </tbody></table>
         </div>
       </div>
@@ -243,7 +243,7 @@ export default function QuotePage() {
       <div className="bg-white border border-[#d2d2d7] rounded-xl p-8 text-[#1d1d1f]" style={{ fontSize: 13 }}>
         <div className="flex items-start justify-between mb-4">
           <div>
-            <div className="font-bold text-lg tracking-wide">M POWER <span className="text-[#F5821F]">NATURE ENERGY</span></div>
+            <div className="font-bold text-lg tracking-wide">M POWER <span className="text-[#0E1F31]">NATURE ENERGY</span></div>
             <div className="text-[11px] text-[#6e6e73] mt-1">บริษัท เอ็ม พาวเวอร์ เนเจอร์ เอเนอร์จี 168 จำกัด<br />40/456 หมู่ 4 ต.คลองโยง อ.พุทธมณฑล นครปฐม 73170<br />โทร 099-629-9355 · เลขภาษี 0735569003146</div>
           </div>
           <div className="text-right"><div className="font-bold">ใบเสนอราคา</div><div className="text-[11px] text-[#6e6e73] mt-1">สำนักงานใหญ่</div></div>
@@ -253,7 +253,7 @@ export default function QuotePage() {
           <div><div className="text-[#6e6e73]">ขนาดระบบ</div><div className="font-semibold">{dcKwp.toFixed(2)} kWp · {phase} เฟส</div></div>
           <div><div className="text-[#6e6e73]">ผลิตไฟ/ปี</div><div className="font-semibold">{int(annualKwh)} kWh</div></div>
           <div><div className="text-[#6e6e73]">ประหยัด/ปี</div><div className="font-semibold text-[#1a7d3a]">{int(savingYr)} ฿</div></div>
-          <div><div className="text-[#6e6e73]">คืนทุน</div><div className="font-semibold text-[#F5821F]">{payback} ปี</div></div>
+          <div><div className="text-[#6e6e73]">คืนทุน</div><div className="font-semibold text-[#0E1F31]">{payback} ปี</div></div>
         </div>
 
         <div className="grid grid-cols-2 gap-4 mb-3 text-[12px]">
@@ -273,7 +273,7 @@ export default function QuotePage() {
             {subItems.map((s, i) => (
               <tr key={i} className="text-[#6e6e73]"><td className="py-0.5 pl-4" colSpan={4}>{i + 1}. {s}</td></tr>
             ))}
-            <tr><td className="pt-3 pb-1 font-medium text-[#F5821F]" colSpan={4}>ฟรี</td></tr>
+            <tr><td className="pt-3 pb-1 font-medium text-[#0E1F31]" colSpan={4}>ฟรี</td></tr>
             {freeItems.map((s, i) => (
               <tr key={i} className="text-[#6e6e73]"><td className="py-0.5 pl-4" colSpan={4}>{i + 1}. {s}</td></tr>
             ))}
@@ -299,7 +299,7 @@ export default function QuotePage() {
       </div>
 
       <div className="flex items-center gap-3 mt-4">
-        <button onClick={() => window.print()} className="bg-[#1a3c6e] text-white rounded-lg px-6 py-2.5 text-sm font-semibold">พิมพ์ / บันทึก PDF</button>
+        <button onClick={() => window.print()} className="bg-[#0E1F31] text-white rounded-lg px-6 py-2.5 text-sm font-semibold">พิมพ์ / บันทึก PDF</button>
         <span className="text-xs text-[#8593a8]">ต่อจริง: ออกเลขใบเสนอ + บันทึกลงชีต + แนบ Proposal เต็ม (เฟสถัดไป)</span>
       </div>
     </div>

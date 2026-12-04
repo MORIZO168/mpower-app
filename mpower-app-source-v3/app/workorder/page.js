@@ -77,8 +77,8 @@ export default function WorkOrderPage() {
               ))}
             </div>
             <div className="flex items-center gap-3 mt-3 text-[13px]">
-              <span className="text-[#6e6e73]">มูลค่างาน</span><b className="text-[#F5821F]">{money(d.value)}</b>
-              {mapLink && <a href={mapLink} target="_blank" rel="noreferrer" className="ml-auto text-[#F5821F] font-medium">📍 เปิดพิกัดหน้างาน ({d.pin}) →</a>}
+              <span className="text-[#6e6e73]">มูลค่างาน</span><b className="text-[#0E1F31]">{money(d.value)}</b>
+              {mapLink && <a href={mapLink} target="_blank" rel="noreferrer" className="ml-auto text-[#0E1F31] font-medium">📍 เปิดพิกัดหน้างาน ({d.pin}) →</a>}
             </div>
           </div>
 
@@ -103,12 +103,12 @@ export default function WorkOrderPage() {
           <div className="card p-5">
             <div className="flex items-center mb-3">
               <div className="font-semibold text-[#1d1d1f]">เช็คลิสต์ตรวจรับหน้างาน (SOP โฟร์แมน)</div>
-              <div className="ml-auto text-sm text-[#6e6e73]"><b className={doneChecks === CHECKLIST.length ? "text-[#1a7d3a]" : "text-[#F5821F]"}>{doneChecks}/{CHECKLIST.length}</b></div>
+              <div className="ml-auto text-sm text-[#6e6e73]"><b className={doneChecks === CHECKLIST.length ? "text-[#1a7d3a]" : "text-[#0E1F31]"}>{doneChecks}/{CHECKLIST.length}</b></div>
             </div>
             <div className="space-y-1.5">
               {CHECKLIST.map((c, i) => (
                 <label key={i} className="flex items-center gap-2.5 py-1 cursor-pointer">
-                  <input type="checkbox" checked={!!checks[i]} onChange={(e) => setChecks({ ...checks, [i]: e.target.checked })} className="w-4 h-4 accent-[#F5821F]" />
+                  <input type="checkbox" checked={!!checks[i]} onChange={(e) => setChecks({ ...checks, [i]: e.target.checked })} className="w-4 h-4 accent-[#0E1F31]" />
                   <span className={`text-sm ${checks[i] ? "text-[#a1a1a6] line-through" : "text-[#1d1d1f]"}`}>{c}</span>
                 </label>
               ))}
@@ -120,7 +120,7 @@ export default function WorkOrderPage() {
           <div className="card p-5">
             <div className="font-semibold text-[#1d1d1f] mb-3">สถานะงาน</div>
             <div className="space-y-2 text-sm">
-              <div className="flex justify-between"><span className="text-[#6e6e73]">นัด 3 ฝ่าย</span><span className={`font-medium ${st.tone === "ok" ? "text-[#1a7d3a]" : "text-[#F5821F]"}`}>{st.label}</span></div>
+              <div className="flex justify-between"><span className="text-[#6e6e73]">นัด 3 ฝ่าย</span><span className={`font-medium ${st.tone === "ok" ? "text-[#1a7d3a]" : "text-[#0E1F31]"}`}>{st.label}</span></div>
               <div className="flex justify-between"><span className="text-[#6e6e73]">ตรวจรับ SOP</span><span className="font-medium">{doneChecks}/{CHECKLIST.length}</span></div>
               <div className="flex justify-between"><span className="text-[#6e6e73]">ถัดไป</span><span className="font-medium text-[#1d1d1f] text-right">{d.nextAction}</span></div>
             </div>

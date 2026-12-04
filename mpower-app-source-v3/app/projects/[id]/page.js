@@ -15,10 +15,10 @@ function Stepper({ stageIndex, active, onPick }) {
           <div key={i} className="flex items-center shrink-0">
             <button onClick={() => onPick(i)} className="flex items-center gap-2 px-2">
               <span className={`w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-bold
-                ${done ? "bg-[#1d1d1f] text-white" : cur ? "bg-[#1a3c6e] text-white" : "bg-[#e6ebf3] text-[#8593a8]"}`}>
+                ${done ? "bg-[#1d1d1f] text-white" : cur ? "bg-[#0E1F31] text-white" : "bg-[#e6ebf3] text-[#8593a8]"}`}>
                 {done ? "✓" : i + 1}
               </span>
-              <span className={`text-xs whitespace-nowrap ${sel ? "font-bold text-[#1a3c6e]" : cur ? "text-[#1a3c6e]" : "text-[#8593a8]"}`}>{s}</span>
+              <span className={`text-xs whitespace-nowrap ${sel ? "font-bold text-[#0E1F31]" : cur ? "text-[#0E1F31]" : "text-[#8593a8]"}`}>{s}</span>
             </button>
             {i < STAGES.length - 1 && <span className="w-8 h-px bg-[#dbe3ef] shrink-0" />}
           </div>
@@ -35,7 +35,7 @@ function Card({ title, children, right }) {
   return (
     <div className="card p-5">
       <div className="flex items-center mb-3">
-        <div className="font-semibold text-[#1a3c6e]">{title}</div>
+        <div className="font-semibold text-[#0E1F31]">{title}</div>
         {right && <div className="ml-auto">{right}</div>}
       </div>
       {children}
@@ -121,12 +121,12 @@ function StageAnalysis({ p }) {
   return (
     <Card title="วิเคราะห์คุ้มทุน — ผลิตจริง vs การใช้ไฟ" right={<span className="pill pill-mut">{a.tariff}</span>}>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
-        <div className="bg-[#f6f8fc] rounded-lg p-3"><div className="text-xl font-bold text-[#1a3c6e]">{a.annualKwh.toLocaleString()}</div><div className="text-[11px] text-[#8593a8]">ผลิต/ปี (kWh)</div></div>
-        <div className="bg-[#f6f8fc] rounded-lg p-3"><div className="text-xl font-bold text-[#1a3c6e]">{a.perDay}</div><div className="text-[11px] text-[#8593a8]">ผลิต/วัน (kWh)</div></div>
+        <div className="bg-[#f6f8fc] rounded-lg p-3"><div className="text-xl font-bold text-[#0E1F31]">{a.annualKwh.toLocaleString()}</div><div className="text-[11px] text-[#8593a8]">ผลิต/ปี (kWh)</div></div>
+        <div className="bg-[#f6f8fc] rounded-lg p-3"><div className="text-xl font-bold text-[#0E1F31]">{a.perDay}</div><div className="text-[11px] text-[#8593a8]">ผลิต/วัน (kWh)</div></div>
         <div className="bg-[#eef7f0] rounded-lg p-3"><div className="text-xl font-bold text-[#1a7d3a]">{baht(a.savingYear)}</div><div className="text-[11px] text-[#8593a8]">ประหยัด/ปี</div></div>
         <div className="bg-[#eef7f0] rounded-lg p-3"><div className="text-xl font-bold text-[#1a7d3a]">{a.payback} ปี</div><div className="text-[11px] text-[#8593a8]">คืนทุน</div></div>
       </div>
-      <div className="space-y-2 max-w-md"><Bar label="ใช้ไฟเอง (self-consumption)" val={a.selfUse} color="#F5821F" /><Bar label="ขายคืนกริด" val={100 - a.selfUse} color="#c7c7cc" /></div>
+      <div className="space-y-2 max-w-md"><Bar label="ใช้ไฟเอง (self-consumption)" val={a.selfUse} color="#0E1F31" /><Bar label="ขายคืนกริด" val={100 - a.selfUse} color="#c7c7cc" /></div>
     </Card>
   );
 }
@@ -145,9 +145,9 @@ function StageBOQ({ p }) {
         <Row k="กำไรตั้งไว้" v={`${b.marginPct}%`} />
         <Row k="ราคาขาย (ก่อน VAT)" v={baht(sell)} />
         <Row k={`VAT ${b.vat}%`} v={baht(vat)} />
-        <Row k="ราคารวม (incl. VAT)" v={<b className="text-[#1a3c6e]">{baht(sell + vat)}</b>} />
+        <Row k="ราคารวม (incl. VAT)" v={<b className="text-[#0E1F31]">{baht(sell + vat)}</b>} />
       </tbody></table>
-      <button className="mt-4 bg-[#1a3c6e] text-white rounded-lg px-5 py-2 text-sm font-semibold">สร้างใบเสนอราคา PDF</button>
+      <button className="mt-4 bg-[#0E1F31] text-white rounded-lg px-5 py-2 text-sm font-semibold">สร้างใบเสนอราคา PDF</button>
     </Card>
   );
 }
@@ -174,7 +174,7 @@ export default function ProjectDetail() {
   const start = p ? Math.min(p.stageIndex, STAGES.length - 1) : 0;
   const [active, setActive] = useState(start);
 
-  if (!p) return <div className="p-6"><Link href="/projects" className="text-[#1a3c6e]">← กลับ</Link><div className="mt-4 text-[#8593a8]">ไม่พบโครงการนี้</div></div>;
+  if (!p) return <div className="p-6"><Link href="/projects" className="text-[#0E1F31]">← กลับ</Link><div className="mt-4 text-[#8593a8]">ไม่พบโครงการนี้</div></div>;
 
   const Panel = PANELS[active];
   return (
@@ -187,12 +187,12 @@ export default function ProjectDetail() {
             <span className="text-[11px] font-mono text-[#8593a8]">{p.code}</span>
             <span className={`pill pill-${p.jobType === "Subcontract" ? "warn" : "ok"}`}>{p.jobType === "Subcontract" ? "รับซับ · TOGETA" : "EPC"}</span>
           </div>
-          <h1 className="text-lg font-bold text-[#1f2a44] mt-1">{p.customer}</h1>
+          <h1 className="text-lg font-bold text-[#0E1F31] mt-1">{p.customer}</h1>
           <div className="text-xs text-[#8593a8] mt-0.5">{p.province} · {p.kwp} kWp · ทีม {p.subTeam} · ผู้ดูแล {p.owner}</div>
         </div>
         <div className="ml-auto text-right">
           <div className="text-xs text-[#8593a8]">มูลค่า</div>
-          <div className="text-xl font-bold text-[#1a3c6e]">{baht(p.value)}</div>
+          <div className="text-xl font-bold text-[#0E1F31]">{baht(p.value)}</div>
           <span className="pill pill-mut mt-1 inline-block">{isDone(p) ? "ปิดงานแล้ว" : STAGES[p.stageIndex]}</span>
         </div>
       </div>

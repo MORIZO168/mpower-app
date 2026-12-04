@@ -26,7 +26,7 @@ export default function ProvinceInput({ value, onChange, className, placeholder 
               key={p}
               type="button"
               onMouseDown={(e) => { e.preventDefault(); onChange(p); setOpen(false); }}
-              className="block w-full text-left px-3 py-1.5 text-sm text-[#1d1d1f] hover:bg-[#fff5ec]"
+              className="block w-full text-left px-3 py-1.5 text-sm text-[#1d1d1f] hover:bg-[#f1f8e0]"
             >
               {p}
             </button>

@@ -73,7 +73,7 @@ export default function PackagesPage() {
       {!loading && configured && !tabExists && (
         <div className="card p-6 text-center">
           <div className="text-[#6e6e73] text-sm mb-3">ยังไม่มีแท็บ <b>Packages</b> ในชีต — กดปุ่มด้านล่างเพื่อสร้างและใส่แพคเกจเริ่มต้น (S/M/L/XL) ให้อัตโนมัติ</div>
-          <button onClick={createSeed} disabled={busy} className="bg-[#F5821F] text-white rounded-lg px-5 py-2.5 text-sm font-semibold disabled:opacity-50">{busy ? "กำลังสร้าง…" : "สร้างแท็บ + ใส่แพคเกจเริ่มต้น"}</button>
+          <button onClick={createSeed} disabled={busy} className="bg-[#B9ED3D] text-[#0E1F31] rounded-lg px-5 py-2.5 text-sm font-semibold disabled:opacity-50">{busy ? "กำลังสร้าง…" : "สร้างแท็บ + ใส่แพคเกจเริ่มต้น"}</button>
         </div>
       )}
 
@@ -101,7 +101,7 @@ export default function PackagesPage() {
           </div>
 
           <div className="flex items-center gap-3 mt-4">
-            <button onClick={addPkg} disabled={busy} className="bg-[#F5821F] text-white rounded-lg px-4 py-2 text-sm font-semibold disabled:opacity-50">+ เพิ่มแพคเกจ</button>
+            <button onClick={addPkg} disabled={busy} className="bg-[#B9ED3D] text-[#0E1F31] rounded-lg px-4 py-2 text-sm font-semibold disabled:opacity-50">+ เพิ่มแพคเกจ</button>
             {msg && <span className={"text-sm " + (msg.t === "ok" ? "text-[#1a7d3a]" : "text-[#c0392b]")}>{msg.m}</span>}
           </div>
 

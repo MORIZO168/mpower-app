@@ -7,7 +7,7 @@ const CO2_KG = 0.50;    // kg CO2 ต่อ kWh (กริดไทย · TGO)
 const COAL_KG = 0.35;   // kg ถ่านหินมาตรฐาน ต่อ kWh
 const TREE_KG = 21.77;  // kg CO2 ที่ต้นไม้ดูดซับ ต่อต้น/ปี
 
-const BRAND_TONE = { Sigenergy: "#0a84ff", "Aiko / Atmoce": "#F5821F", Atmoce: "#F5821F" };
+const BRAND_TONE = { Sigenergy: "#0a84ff", "Aiko / Atmoce": "#0E1F31", Atmoce: "#0E1F31" };
 const STATUS = {
   normal: { label: "ปกติ", cls: "text-[#1a7d3a] bg-[#e8f7ee]" },
   offline: { label: "ออฟไลน์", cls: "text-[#6e6e73] bg-[#eeeef0]" },
@@ -60,7 +60,7 @@ export default function FleetView({ sites = [], syncedAt = "" }) {
     <div className="min-h-screen bg-[#f5f5f7]">
       <div className="max-w-5xl mx-auto px-6 py-10">
         <div className="mb-8">
-          <div className="text-[13px] text-[#F5821F] font-semibold tracking-wide">M POWER · ภาพรวมระบบที่ติดตั้ง</div>
+          <div className="text-[13px] text-[#0E1F31] font-semibold tracking-wide">M POWER · ภาพรวมระบบที่ติดตั้ง</div>
           <h1 className="text-4xl md:text-5xl font-bold text-[#1d1d1f] tracking-tight mt-2 leading-tight">
             ผลิตไฟสะอาดไปแล้ว {nf(totalProd, 1)} MWh
           </h1>
@@ -85,7 +85,7 @@ export default function FleetView({ sites = [], syncedAt = "" }) {
             <span className="text-[#a1a1a6] mr-1">เรียงตาม</span>
             {[["prod", "ผลิตสะสม"], ["today", "วันนี้"], ["date", "ติดตั้งล่าสุด"]].map(([v, l]) => (
               <button key={v} onClick={() => setSort(v)}
-                className={"px-2.5 py-1 rounded-lg border " + (sort === v ? "bg-[#F5821F] text-white border-[#F5821F]" : "bg-white text-[#6e6e73] border-[#e2e2e7]")}>{l}</button>
+                className={"px-2.5 py-1 rounded-lg border " + (sort === v ? "bg-[#B9ED3D] text-[#0E1F31] border-[#0E1F31]" : "bg-white text-[#6e6e73] border-[#e2e2e7]")}>{l}</button>
             ))}
           </div>
         </div>
@@ -118,7 +118,7 @@ export default function FleetView({ sites = [], syncedAt = "" }) {
             </div>
             <div className="bg-white rounded-2xl p-5 border border-[#ececed]">
               <div className="text-[13px] text-[#6e6e73]">คิดเป็นค่าไฟที่ประหยัด</div>
-              <div className="text-3xl font-bold text-[#F5821F] mt-1">{baht(imp.money)}</div>
+              <div className="text-3xl font-bold text-[#0E1F31] mt-1">{baht(imp.money)}</div>
               <div className="text-[12px] text-[#a1a1a6]">บาท</div>
             </div>
           </div>

@@ -24,7 +24,7 @@ export default function InboxPage() {
         <div className="flex items-center mb-3">
           <div className="font-semibold text-[#1d1d1f]">Performance ต่อช่องทาง · เดือนนี้</div>
           <div className="ml-auto text-sm text-[#6e6e73]">
-            รวม <b className="text-[#1d1d1f]">{totalLeads}</b> lead · ปิด <b className="text-[#F5821F]">{totalClosed}</b>
+            รวม <b className="text-[#1d1d1f]">{totalLeads}</b> lead · ปิด <b className="text-[#0E1F31]">{totalClosed}</b>
           </div>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">

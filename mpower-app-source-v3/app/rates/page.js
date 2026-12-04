@@ -23,7 +23,7 @@ export default function RatesPage() {
         </div>
         <div className="ml-auto text-right">
           <div className="text-xs text-[#6e6e73]">ต้นทุนอ้างอิง 5 kWp</div>
-          <div className="text-2xl font-bold text-[#F5821F]">{baht(grand)}</div>
+          <div className="text-2xl font-bold text-[#0E1F31]">{baht(grand)}</div>
         </div>
       </div>
 
@@ -56,7 +56,7 @@ export default function RatesPage() {
       </div>
 
       <div className="flex items-center gap-3 mt-4">
-        <button className="bg-[#1a3c6e] text-white rounded-lg px-6 py-2.5 text-sm font-semibold">บันทึกเรต</button>
+        <button className="bg-[#0E1F31] text-white rounded-lg px-6 py-2.5 text-sm font-semibold">บันทึกเรต</button>
         <span className="text-xs text-[#8593a8]">เฟสถัดไป: บันทึกลง Google Sheets แท็บ Rates + ให้ Quote ดึงไปใช้อัตโนมัติ</span>
       </div>
     </div>

@@ -17,7 +17,7 @@ function Section({ n, title, children }) {
   return (
     <div className="card p-6 mb-4">
       <div className="flex items-center gap-2 mb-4">
-        <span className="w-6 h-6 rounded-full bg-[#F5821F] text-white flex items-center justify-center text-xs font-bold">{n}</span>
+        <span className="w-6 h-6 rounded-full bg-[#B9ED3D] text-[#0E1F31] flex items-center justify-center text-xs font-bold">{n}</span>
         <div className="font-bold text-[#1d1d1f]">{title}</div>
       </div>
       {children}
@@ -122,7 +122,7 @@ export default function ProposalPage() {
           <div><label className="block text-[11px] text-[#6e6e73] mb-1">ผลิต/ปี (kWh)</label><input type="number" inputMode="numeric" className={inCls} value={annual} onChange={(e) => setAnnual(e.target.value)} /></div>
         </div>
         <label className="flex items-center gap-2 text-sm text-[#1d1d1f] mt-3">
-          <input type="checkbox" checked={backup} onChange={(e) => setBackup(e.target.checked)} className="w-4 h-4 accent-[#F5821F]" /> + Backup box (ใช้ไฟตอนไฟดับ)
+          <input type="checkbox" checked={backup} onChange={(e) => setBackup(e.target.checked)} className="w-4 h-4 accent-[#0E1F31]" /> + Backup box (ใช้ไฟตอนไฟดับ)
         </label>
         <div className="flex items-center gap-3 mt-3">
           <button onClick={() => window.print()} className="bg-[#1d1d1f] text-white rounded-lg px-5 py-2 text-sm font-semibold">🖨 พิมพ์ / เสนอลูกค้า (PDF)</button>
@@ -131,18 +131,18 @@ export default function ProposalPage() {
       </div>
 
       <div className="text-center mb-5">
-        <div className="font-bold text-2xl tracking-wide text-[#1d1d1f]">M POWER <span className="text-[#F5821F]">NATURE ENERGY</span></div>
+        <div className="font-bold text-2xl tracking-wide text-[#1d1d1f]">M POWER <span className="text-[#0E1F31]">NATURE ENERGY</span></div>
         <div className="text-sm text-[#6e6e73] mt-1">ข้อเสนอระบบผลิตไฟฟ้าพลังงานแสงอาทิตย์ · สำหรับ {customer || "ลูกค้า"}</div>
       </div>
 
       <Section n={1} title="สรุปผู้บริหาร (Executive Summary)">
         <p className="text-[13px] text-[#6e6e73] leading-relaxed mb-4">
           ระบบโซลาร์ขนาด <b className="text-[#1d1d1f]">{sys.kwp} kWp</b>{sys.battery ? ` พร้อมแบตเตอรี่ ${sys.battery} kWh` : ""} สำหรับ {customer || "ลูกค้า"} ·
-          ลดค่าไฟได้ประมาณ <b className="text-[#1a7d3a]">{savePct.toFixed(0)}%</b> คืนทุนใน <b className="text-[#F5821F]">{f1(payback)} ปี</b> และประหยัดสะสม 15 ปีราว <b className="text-[#1d1d1f]">{baht(life15)}</b>
+          ลดค่าไฟได้ประมาณ <b className="text-[#1a7d3a]">{savePct.toFixed(0)}%</b> คืนทุนใน <b className="text-[#0E1F31]">{f1(payback)} ปี</b> และประหยัดสะสม 15 ปีราว <b className="text-[#1d1d1f]">{baht(life15)}</b>
         </p>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           {[["ขนาดระบบ", sys.kwp + " kWp"], ["ผลิตไฟ/ปี", int(annualN) + " kWh"], ["ประหยัด/ปี", baht(baseSave)], ["คืนทุน", f1(payback) + " ปี"]].map(([k, v]) => (
-            <div key={k} className="bg-[#f5f5f7] rounded-xl p-3 text-center"><div className="text-lg font-bold text-[#F5821F]">{v}</div><div className="text-[11px] text-[#6e6e73]">{k}</div></div>
+            <div key={k} className="bg-[#f5f5f7] rounded-xl p-3 text-center"><div className="text-lg font-bold text-[#0E1F31]">{v}</div><div className="text-[11px] text-[#6e6e73]">{k}</div></div>
           ))}
         </div>
       </Section>
@@ -155,7 +155,7 @@ export default function ProposalPage() {
             ))}
             <tr><td className="py-1.5 text-[#6e6e73]">ราคาก่อน VAT</td><td className="text-right text-[#6e6e73]">{baht(preVat)}</td></tr>
             <tr><td className="py-1.5 text-[#6e6e73]">VAT 7%</td><td className="text-right text-[#6e6e73]">{baht(vat)}</td></tr>
-            <tr className="border-t border-[#1d1d1f] font-bold"><td className="py-2">รวมทั้งสิ้น (รวม VAT)</td><td className="text-right text-[#F5821F] text-lg">{baht(sys.price)}</td></tr>
+            <tr className="border-t border-[#1d1d1f] font-bold"><td className="py-2">รวมทั้งสิ้น (รวม VAT)</td><td className="text-right text-[#0E1F31] text-lg">{baht(sys.price)}</td></tr>
           </tbody>
         </table>
         <div className="text-[11px] text-[#a1a1a6] mt-2">เงื่อนไขชำระ: มัดจำ 50% · ก่อนติดตั้ง 30% · ปิดงาน 20% · ประกันระบบ {sys.warranty} ปี</div>
@@ -166,7 +166,7 @@ export default function ProposalPage() {
         {lp ? (
           <LoadProfileChart hours={lp.sm.h} kwp={sys.kwp} height={150} />
         ) : (
-          [["กลางวัน 09–16 น. (โซลาร์จ่ายตรง)", dayUse, "#F5821F"], ["หัวค่ำ+กลางคืน (แบต/กริด)", nightUse, "#6e6e73"]].map(([lab, v, col]) => (
+          [["กลางวัน 09–16 น. (โซลาร์จ่ายตรง)", dayUse, "#0E1F31"], ["หัวค่ำ+กลางคืน (แบต/กริด)", nightUse, "#6e6e73"]].map(([lab, v, col]) => (
             <div key={lab} className="mb-2">
               <div className="flex justify-between text-[12px] mb-1"><span className="text-[#1d1d1f]">{lab}</span><span className="font-medium">{f1(v)} kWh ({pctBand(v)}%)</span></div>
               <div className="h-2.5 rounded-full bg-[#f0f0f2] overflow-hidden"><div style={{ width: pctBand(v) + "%", background: col }} className="h-full" /></div>
@@ -208,7 +208,7 @@ export default function ProposalPage() {
             const paid = r.cum >= sys.price;
             return (
               <div key={r.y} className="flex-1 flex flex-col items-center justify-end" title={`ปีที่ ${r.y}: สะสม ${baht(r.cum)}`}>
-                <div className="w-full rounded-t" style={{ height: h + "%", background: paid ? "#1a7d3a" : "#F5821F" }} />
+                <div className="w-full rounded-t" style={{ height: h + "%", background: paid ? "#1a7d3a" : "#0E1F31" }} />
                 <div className="text-[9px] text-[#a1a1a6] mt-1">{r.y}</div>
               </div>
             );

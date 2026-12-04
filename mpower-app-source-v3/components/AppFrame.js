@@ -29,7 +29,7 @@ export default function AppFrame({ children }) {
     return () => { alive = false; };
   }, [path, bare, router]);
 
-  if (bare) return <main className="min-h-screen bg-[#f5f5f7]">{children}</main>;
+  if (bare) return <main className="min-h-screen bg-[#F2F2F2]">{children}</main>;
   if (blocked) return <main className="min-h-screen grid place-items-center text-sm text-[#6e6e73]">กำลังพาไปพอร์ทัลช่าง…</main>;
   return (
     <div className="flex min-h-screen">
