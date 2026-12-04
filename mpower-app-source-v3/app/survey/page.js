@@ -103,7 +103,7 @@ export default function SurveyPage() {
       <div className="card p-5 mb-4">
         <div className="font-semibold text-[#1d1d1f] mb-1">2) พิกัดแผนที่ <span className="text-[11px] font-normal text-[#a1a1a6]">— สำหรับทีมช่างเดินทาง / แชร์กันได้</span></div>
         <div className="flex flex-col sm:flex-row gap-2 mt-3">
-          <button onClick={dropPin} type="button" className="bg-[#F5821F] text-white rounded-lg px-4 py-2 text-sm font-semibold flex items-center justify-center gap-2 shrink-0">
+          <button onClick={dropPin} type="button" className="bg-[#B9ED3D] text-[#0E1F31] rounded-lg px-4 py-2 text-sm font-semibold flex items-center justify-center gap-2 shrink-0">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z" /><circle cx="12" cy="9" r="2.5" /></svg>
             ปักหมุด (GPS มือถือ)
           </button>
@@ -111,7 +111,7 @@ export default function SurveyPage() {
         </div>
         {pinStatus && <div className="text-[11px] text-[#6e6e73] mt-1.5">{pinStatus}</div>}
         {mapLink && (
-          <a href={mapLink} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 mt-2 text-[13px] text-[#F5821F] font-medium">
+          <a href={mapLink} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 mt-2 text-[13px] text-[#0E1F31] font-medium">
             เปิด / แชร์บนแผนที่ →
           </a>
         )}
@@ -190,13 +190,13 @@ export default function SurveyPage() {
       <div className="card p-5 mb-4">
         <div className="flex items-center mb-1">
           <div className="font-semibold text-[#1d1d1f]">6) รูปหน้างาน <span className="text-[11px] font-normal text-[#a1a1a6]">— ถ่ายจากมือถือได้ทันที · แยกหมวดกันตกหล่น</span></div>
-          <div className="ml-auto text-xs text-[#6e6e73]">จำเป็น <b className={reqDone === reqCats.length ? "text-[#1a7d3a]" : "text-[#F5821F]"}>{reqDone}/{reqCats.length}</b> · รวม {totalShots} รูป</div>
+          <div className="ml-auto text-xs text-[#6e6e73]">จำเป็น <b className={reqDone === reqCats.length ? "text-[#1a7d3a]" : "text-[#0E1F31]"}>{reqDone}/{reqCats.length}</b> · รวม {totalShots} รูป</div>
         </div>
         <div className="grid sm:grid-cols-2 gap-3 mt-3">
           {PHOTO_CATS.map((c) => {
             const n = photos[c.k] || 0;
             return (
-              <label key={c.k} className={`flex items-center gap-3 rounded-xl border p-3 cursor-pointer transition-colors ${n ? "border-[#1a7d3a] bg-[#f2faf4]" : c.req ? "border-[#F5821F] bg-[#fff8f1]" : "border-[#e2e2e7] bg-white"}`}>
+              <label key={c.k} className={`flex items-center gap-3 rounded-xl border p-3 cursor-pointer transition-colors ${n ? "border-[#1a7d3a] bg-[#f2faf4]" : c.req ? "border-[#0E1F31] bg-[#fff8f1]" : "border-[#e2e2e7] bg-white"}`}>
                 <input type="file" accept="image/*" multiple className="hidden" onChange={(e) => onPick(c.k, e.target.files)} />
                 <span className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${n ? "bg-[#1a7d3a] text-white" : "bg-[#f0f0f2] text-[#6e6e73]"}`}>
                   {n ? (
@@ -206,7 +206,7 @@ export default function SurveyPage() {
                   )}
                 </span>
                 <div className="min-w-0">
-                  <div className="text-sm text-[#1d1d1f] leading-tight">{c.label} {c.req && <span className="text-[#F5821F]">*</span>}</div>
+                  <div className="text-sm text-[#1d1d1f] leading-tight">{c.label} {c.req && <span className="text-[#0E1F31]">*</span>}</div>
                   <div className="text-[11px] text-[#a1a1a6]">{n ? `${n} รูป · แตะเพื่อเพิ่ม` : "แตะเพื่อถ่าย / เลือกจากอัลบั้ม"}</div>
                 </div>
               </label>

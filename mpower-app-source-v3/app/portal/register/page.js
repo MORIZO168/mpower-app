@@ -35,7 +35,7 @@ export default function PortalRegister() {
     <div className="min-h-screen flex items-center justify-center px-5">
       <div className="w-full max-w-sm">
         <div className="flex items-center gap-2.5 justify-center mb-6">
-          <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><g fill="#F5821F">
+          <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><g fill="#0E1F31">
             <path d="M11 8 h13 l-4 12 h-13 z" /><path d="M27 8 h13 l-4 12 h-13 z" />
             <path d="M8 24 h13 l-4 12 h-13 z" /><path d="M24 24 h13 l-4 12 h-13 z" /></g></svg>
           <div>
@@ -50,7 +50,7 @@ export default function PortalRegister() {
               <div className="text-2xl mb-2">✅</div>
               <h1 className="text-lg font-bold text-[#1d1d1f] mb-1">สมัครเรียบร้อย</h1>
               <p className="text-[13px] text-[#6e6e73]">บัญชีถูกสร้างแล้ว — แจ้งออฟฟิศเพื่อผูกทีมและเปิดใช้งาน จากนั้นเข้าสู่ระบบได้เลย</p>
-              <Link href="/portal/login" className="inline-block mt-4 bg-[#F5821F] text-white rounded-xl px-5 py-2.5 text-sm font-semibold">ไปหน้าเข้าสู่ระบบ</Link>
+              <Link href="/portal/login" className="inline-block mt-4 bg-[#B9ED3D] text-[#0E1F31] rounded-xl px-5 py-2.5 text-sm font-semibold">ไปหน้าเข้าสู่ระบบ</Link>
             </div>
           ) : (
             <>
@@ -85,12 +85,12 @@ export default function PortalRegister() {
                   </div>
                   {err && <div className="text-[13px] text-[#c0392b]">{err}</div>}
                   <button type="submit" disabled={busy}
-                    className="w-full bg-[#F5821F] text-white rounded-xl py-2.5 text-sm font-semibold disabled:opacity-50">
+                    className="w-full bg-[#B9ED3D] text-[#0E1F31] rounded-xl py-2.5 text-sm font-semibold disabled:opacity-50">
                     {busy ? "กำลังสมัคร…" : "สมัครใช้งาน"}
                   </button>
                 </form>
               )}
-              <p className="text-[12px] text-[#6e6e73] mt-4 text-center">มีบัญชีแล้ว? <Link href="/portal/login" className="text-[#F5821F] font-medium">เข้าสู่ระบบ</Link></p>
+              <p className="text-[12px] text-[#6e6e73] mt-4 text-center">มีบัญชีแล้ว? <Link href="/portal/login" className="text-[#0E1F31] font-medium">เข้าสู่ระบบ</Link></p>
             </>
           )}
         </div>

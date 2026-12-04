@@ -16,8 +16,9 @@ const NAV = [
     { href: "/prequalify", label: "Load Profile", icon: "M3 3v18h18M7 15l3-4 3 3 4-6" },
     { href: "/roi", label: "ROI / ประหยัดค่าไฟ", icon: "M3 3v18h18M18 9l-5 5-3-3-4 4" },
     { href: "/design", label: "ออกแบบหลังคา", icon: "M4 20V6l8-3 8 3v14M4 20h16M9 20v-6h6v6" },
-    { href: "/quote", label: "ใบเสนอ / BOQ", icon: "M7 3h7l5 5v13H7zM14 3v5h5M9 13h6M9 17h6" },
-    { href: "/proposal", label: "ชุดนำเสนอลูกค้า", icon: "M4 4h16v12H4zM2 20h20M9 8l2 2 4-4" },
+    { href: "/proposal/new", label: "ใบเสนอราคา + Proposal (ใหม่)", icon: "M7 3h7l5 5v13H7zM14 3v5h5M9 13h6M9 17h6" },
+    { href: "/quote", label: "ใบเสนอ / BOQ (เดิม)", icon: "M7 3h7l5 5v13H7zM14 3v5h5M9 13h6M9 17h6" },
+    { href: "/proposal", label: "ชุดนำเสนอ Load Profile (เดิม)", icon: "M4 4h16v12H4zM2 20h20M9 8l2 2 4-4" },
   ]},
   { group: "CRM & การตลาด", items: [
     { href: "/inbox", label: "อินบ็อกซ์รวม (แชท)", icon: "M4 4h16v12H5.2L4 17.5zM8 9h8M8 12h5" },
@@ -51,7 +52,7 @@ const NAV = [
 function Mark() {
   return (
     <svg width="28" height="28" viewBox="0 0 48 48" aria-hidden="true">
-      <g fill="#F5821F">
+      <g fill="#B9ED3D">
         <path d="M11 8 h13 l-4 12 h-13 z" /><path d="M27 8 h13 l-4 12 h-13 z" />
         <path d="M8 24 h13 l-4 12 h-13 z" /><path d="M24 24 h13 l-4 12 h-13 z" />
       </g>
@@ -62,14 +63,14 @@ function Mark() {
 function NavItems({ path, onNav }) {
   return NAV.map((sec) => (
     <div key={sec.group} className="mb-3">
-      <div className="px-5 pt-1 pb-1 text-[10px] font-semibold tracking-[0.14em] text-[#b0b0b6] uppercase">{sec.group}</div>
+      <div className="px-5 pt-1 pb-1 font-brand text-[10px] font-semibold text-[#6F93B5]">{sec.group}</div>
       {sec.items.map((n) => {
-        const active = n.href === "/" ? path === "/" : path.startsWith(n.href);
+        const active = n.href === "/" ? path === "/" : n.href === "/proposal" ? path === "/proposal" : path === n.href || path.startsWith(n.href + "/");
         const cls = "flex items-center gap-3 px-5 py-2 text-[13px] transition-colors border-l-2 " +
-          (active ? "bg-[#fff5ec] text-[#1d1d1f] font-semibold border-[#F5821F]" : "text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f5f5f7] border-transparent");
+          (active ? "bg-[#16304a] text-white font-semibold border-[#B9ED3D]" : "text-[#c9d3de] hover:text-white hover:bg-[#13283d] border-transparent");
         return (
           <Link key={n.href} href={n.href} onClick={onNav} className={cls}>
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke={active ? "#F5821F" : "currentColor"} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={n.icon} /></svg>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke={active ? "#B9ED3D" : "currentColor"} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={n.icon} /></svg>
             {n.label}
           </Link>
         );
@@ -83,8 +84,8 @@ function Brand() {
     <>
       <Mark />
       <div>
-        <div className="font-semibold tracking-[0.14em] leading-none text-[#1d1d1f]">M POWER</div>
-        <div className="text-[10px] tracking-[0.3em] text-[#a1a1a6] mt-1">NATURE ENERGY</div>
+        <div className="font-brand font-bold leading-none text-white text-[15px]">MPower Solar</div>
+        <div className="font-brand text-[9px] text-[#B9ED3D] mt-1.5" style={{ letterSpacing: "0.28em" }}>Own your energy.</div>
       </div>
     </>
   );
@@ -98,39 +99,39 @@ export default function Sidebar() {
   return (
     <>
       {/* Desktop sidebar */}
-      <aside className="hidden md:flex fixed inset-y-0 left-0 w-60 flex-col bg-white border-r border-[#e8e8ed] text-[#1d1d1f]">
-        <div className="px-5 py-5 flex items-center gap-2.5 border-b border-[#f0f0f2]"><Brand /></div>
+      <aside className="hidden md:flex fixed inset-y-0 left-0 w-60 flex-col bg-[#0E1F31] text-white">
+        <div className="px-5 py-5 flex items-center gap-2.5 border-b border-[#1c3550]"><Brand /></div>
         <nav className="flex-1 py-3 overflow-y-auto"><NavItems path={path} /></nav>
-        <div className="px-5 py-3 border-t border-[#f0f0f2] text-[11px] text-[#a1a1a6]">v1.1 · ต่อ Supabase</div>
+        <div className="px-5 py-3 border-t border-[#1c3550] text-[11px] text-[#6F93B5]">MPower Solar · ต่อ Supabase</div>
       </aside>
 
       {/* Mobile top bar */}
-      <div className="md:hidden fixed top-0 inset-x-0 h-14 z-40 bg-white border-b border-[#e8e8ed] flex items-center gap-3 px-4">
-        <button onClick={() => setOpen(true)} aria-label="เปิดเมนู" className="p-1 -ml-1 text-[#1d1d1f]">
+      <div className="md:hidden fixed top-0 inset-x-0 h-14 z-40 bg-[#0E1F31] border-b border-[#1c3550] flex items-center gap-3 px-4">
+        <button onClick={() => setOpen(true)} aria-label="เปิดเมนู" className="p-1 -ml-1 text-white">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
         </button>
         {path !== "/" && (
-          <button onClick={() => router.back()} aria-label="ย้อนกลับ" className="p-1 text-[#6e6e73]">
+          <button onClick={() => router.back()} aria-label="ย้อนกลับ" className="p-1 text-[#c9d3de]">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M15 18l-6-6 6-6" /></svg>
           </button>
         )}
         <Mark />
-        <span className="font-semibold tracking-[0.12em] text-[#1d1d1f]">M POWER</span>
+        <span className="font-brand font-bold text-white text-[14px]">MPower Solar</span>
       </div>
 
       {/* Mobile drawer */}
       {open && (
         <div className="md:hidden fixed inset-0 z-50">
           <div className="absolute inset-0 bg-black/40" onClick={() => setOpen(false)} />
-          <aside className="absolute inset-y-0 left-0 w-[78%] max-w-[300px] bg-white flex flex-col shadow-xl">
-            <div className="px-5 py-4 flex items-center gap-2.5 border-b border-[#f0f0f2]">
+          <aside className="absolute inset-y-0 left-0 w-[78%] max-w-[300px] bg-[#0E1F31] text-white flex flex-col shadow-xl">
+            <div className="px-5 py-4 flex items-center gap-2.5 border-b border-[#1c3550]">
               <Brand />
-              <button onClick={() => setOpen(false)} aria-label="ปิดเมนู" className="ml-auto p-1 text-[#6e6e73]">
+              <button onClick={() => setOpen(false)} aria-label="ปิดเมนู" className="ml-auto p-1 text-[#c9d3de]">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
               </button>
             </div>
             <nav className="flex-1 py-3 overflow-y-auto"><NavItems path={path} onNav={() => setOpen(false)} /></nav>
-            <div className="px-5 py-3 border-t border-[#f0f0f2] text-[11px] text-[#a1a1a6]">v1.1 · ต่อ Supabase</div>
+            <div className="px-5 py-3 border-t border-[#1c3550] text-[11px] text-[#6F93B5]">MPower Solar · ต่อ Supabase</div>
           </aside>
         </div>
       )}

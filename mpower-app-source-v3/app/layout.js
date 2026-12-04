@@ -2,8 +2,8 @@ import "./globals.css";
 import AppFrame from "@/components/AppFrame";
 
 export const metadata = {
-  title: "M Power — ระบบบริหารงานติดตั้งโซลาร์",
-  description: "ระบบบริหารงานติดตั้งโซลาร์ครบวงจร ของ M Power",
+  title: "MPower Solar — ระบบบริหารงานติดตั้งโซลาร์",
+  description: "ระบบบริหารงานติดตั้งโซลาร์ครบวงจร ของ MPower Solar",
 };
 
 export default function RootLayout({ children }) {

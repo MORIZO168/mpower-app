@@ -4,7 +4,7 @@
 export const MA_INTERVAL_MONTHS = 12;  // ล้างแผงครบรอบปี (เดือน)
 export const MA_LEAD_DAYS = 60;        // เตือนให้นัดลูกค้าก่อนครบรอบ 2 เดือน
 export const WARRANTY = { panel: 25, inverter: 10, battery: 10, workmanship: 1 }; // ปี (ค่าเริ่มต้น)
-export const BRAND_TONE = { Sigenergy: "#0a84ff", Atmoce: "#F5821F" };
+export const BRAND_TONE = { Sigenergy: "#0a84ff", Atmoce: "#0E1F31" };
 
 // ข้อมูลตัวอย่าง (ใช้เมื่อยังไม่เชื่อมชีต)
 export const SAMPLE = [

@@ -126,7 +126,7 @@ export default function LeadsClient({ rows = [], configured, error }) {
       </div>
 
       <div className="card p-5 mb-4">
-        <button onClick={() => setOpen((o) => !o)} className="bg-[#F5821F] text-white rounded-lg px-4 py-2 text-sm font-semibold">
+        <button onClick={() => setOpen((o) => !o)} className="bg-[#B9ED3D] text-[#0E1F31] rounded-lg px-4 py-2 text-sm font-semibold">
           {open ? "ปิดฟอร์ม" : "+ เพิ่ม A-Card ใหม่"}
         </button>
         {open && (
@@ -197,7 +197,7 @@ export default function LeadsClient({ rows = [], configured, error }) {
                     <td className="text-center">{r.Grade && <span className={`pill pill-${gradeTone(r.Grade)}`}>{r.Grade}</span>}</td>
                     <td><span className={`text-[11px] px-2 py-0.5 rounded-full ${meta.tone}`}>{meta.label}</span></td>
                     <td className="text-right">
-                      {st === "lead" && <button onClick={() => book(r)} disabled={!configured || rowBusy} className="text-[12px] px-3 py-1.5 rounded-lg bg-[#F5821F] text-white disabled:opacity-40">{rowBusy ? "…" : "นัดติดตั้งแล้ว →"}</button>}
+                      {st === "lead" && <button onClick={() => book(r)} disabled={!configured || rowBusy} className="text-[12px] px-3 py-1.5 rounded-lg bg-[#B9ED3D] text-[#0E1F31] disabled:opacity-40">{rowBusy ? "…" : "นัดติดตั้งแล้ว →"}</button>}
                       {st === "booked" && <button onClick={() => complete(r)} disabled={!configured || rowBusy} className="text-[12px] px-3 py-1.5 rounded-lg bg-[#1a7d3a] text-white disabled:opacity-40">{rowBusy ? "…" : "ติดตั้งเสร็จ → CRM"}</button>}
                       {st === "customer" && <span className="text-[12px] text-[#1a7d3a]">✓ เข้าระบบแล้ว</span>}
                     </td>

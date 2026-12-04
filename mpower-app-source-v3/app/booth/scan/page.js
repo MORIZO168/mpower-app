@@ -83,7 +83,7 @@ export default function BoothScan() {
     const x = c.getContext("2d");
     // bg
     x.fillStyle = "#0f0f10"; x.fillRect(0, 0, W, H);
-    x.fillStyle = "#F5821F"; x.fillRect(0, 0, W, 12);
+    x.fillStyle = "#0E1F31"; x.fillRect(0, 0, W, 12);
     // brand
     x.fillStyle = "#fff"; x.font = "bold 52px system-ui, sans-serif"; x.fillText("M POWER", 70, 120);
     x.fillStyle = "#9a9a9f"; x.font = "26px system-ui, sans-serif"; x.fillText("NATURE ENERGY · ประเมินระบบโซลาร์", 70, 162);
@@ -93,7 +93,7 @@ export default function BoothScan() {
     x.fillText(`ค่าไฟ ~${num(Math.round(res.units * FLAT_RATE))} บาท/เดือน · ${f.type}`, 70, 296);
     // recommended box
     x.fillStyle = "#1c1c1e"; roundRect(x, 70, 340, W - 140, 250, 24); x.fill();
-    x.fillStyle = "#F5821F"; x.font = "bold 30px system-ui, sans-serif"; x.fillText("แนะนำติดตั้ง", 100, 400);
+    x.fillStyle = "#0E1F31"; x.font = "bold 30px system-ui, sans-serif"; x.fillText("แนะนำติดตั้ง", 100, 400);
     x.fillStyle = "#fff"; x.font = "bold 64px system-ui, sans-serif"; x.fillText(`${res.pkg.kwp} kWp`, 100, 480);
     x.fillStyle = "#c9c9ce"; x.font = "30px system-ui, sans-serif";
     x.fillText(`${res.pkg.name} · ${res.pkg.panels} แผง · ${res.pkg.inverter}`, 100, 530);
@@ -105,19 +105,19 @@ export default function BoothScan() {
     x.fillStyle = "#eafff0"; x.font = "24px system-ui, sans-serif"; x.fillText(`~${money(res.yearlySave)}/ปี`, 100, 792);
     x.fillStyle = "#2a2a2e"; roundRect(x, 70 + (W - 160) / 2 + 20, 620, (W - 160) / 2, 220, 24); x.fill();
     const rx = 70 + (W - 160) / 2 + 50;
-    x.fillStyle = "#F5821F"; x.font = "26px system-ui, sans-serif"; x.fillText("คืนทุนประมาณ", rx, 680);
+    x.fillStyle = "#0E1F31"; x.font = "26px system-ui, sans-serif"; x.fillText("คืนทุนประมาณ", rx, 680);
     x.fillStyle = "#fff"; x.font = "bold 58px system-ui, sans-serif"; x.fillText(`${num(res.payback, 1)} ปี`, rx, 748);
     x.fillStyle = "#c9c9ce"; x.font = "24px system-ui, sans-serif"; x.fillText(`ลดคาร์บอน ~${num(res.co2Year)} kg/ปี`, rx, 792);
     // coverage bar
     x.fillStyle = "#c9c9ce"; x.font = "28px system-ui, sans-serif"; x.fillText(`โซลาร์ช่วยลดค่าไฟได้ ~${res.cover}%`, 70, 910);
     x.fillStyle = "#2a2a2e"; roundRect(x, 70, 930, W - 140, 40, 20); x.fill();
-    x.fillStyle = "#F5821F"; roundRect(x, 70, 930, (W - 140) * res.cover / 100, 40, 20); x.fill();
+    x.fillStyle = "#0E1F31"; roundRect(x, 70, 930, (W - 140) * res.cover / 100, 40, 20); x.fill();
     // trees
     x.fillStyle = "#fff"; x.font = "30px system-ui, sans-serif"; x.fillText(`🌳 เทียบเท่าปลูกต้นไม้ ~${num(res.trees)} ต้น/ปี`, 70, 1050);
     // footer
     x.fillStyle = "#9a9a9f"; x.font = "24px system-ui, sans-serif";
     x.fillText("* ตัวเลขเป็นการประเมินเบื้องต้นจากค่าไฟ อาจปรับตามการใช้จริงหน้างาน", 70, 1150);
-    x.fillStyle = "#F5821F"; x.font = "bold 30px system-ui, sans-serif"; x.fillText("mpower-system.vercel.app", 70, 1210);
+    x.fillStyle = "#0E1F31"; x.font = "bold 30px system-ui, sans-serif"; x.fillText("mpower-system.vercel.app", 70, 1210);
 
     c.toBlob((blob) => {
       const a = document.createElement("a");
@@ -130,7 +130,7 @@ export default function BoothScan() {
   return (
     <div className="max-w-md mx-auto px-4 py-5">
       <header className="flex items-center gap-2 mb-4">
-        <svg width="28" height="28" viewBox="0 0 48 48" aria-hidden="true"><g fill="#F5821F">
+        <svg width="28" height="28" viewBox="0 0 48 48" aria-hidden="true"><g fill="#0E1F31">
           <path d="M11 8 h13 l-4 12 h-13 z" /><path d="M27 8 h13 l-4 12 h-13 z" />
           <path d="M8 24 h13 l-4 12 h-13 z" /><path d="M24 24 h13 l-4 12 h-13 z" /></g></svg>
         <div className="leading-tight">
@@ -155,13 +155,13 @@ export default function BoothScan() {
               <div className="grid grid-cols-3 gap-2">
                 {TYPES.map((t) => (
                   <button type="button" key={t.v} onClick={() => upd("type", t.v)}
-                    className={`text-[12px] px-2 py-2 rounded-xl border ${f.type === t.v ? "bg-[#fff5ec] border-[#F5821F] text-[#F5821F] font-medium" : "bg-white border-[#d2d2d7] text-[#6e6e73]"}`}>
+                    className={`text-[12px] px-2 py-2 rounded-xl border ${f.type === t.v ? "bg-[#f1f8e0] border-[#0E1F31] text-[#0E1F31] font-medium" : "bg-white border-[#d2d2d7] text-[#6e6e73]"}`}>
                     {t.v}
                   </button>
                 ))}
               </div>
             </div>
-            <button type="submit" className="w-full bg-[#F5821F] text-white rounded-xl py-3 text-sm font-semibold">ประเมินเลย →</button>
+            <button type="submit" className="w-full bg-[#B9ED3D] text-[#0E1F31] rounded-xl py-3 text-sm font-semibold">ประเมินเลย →</button>
             {msg && <div className="text-[13px] text-[#c0392b]">{msg}</div>}
           </form>
         </div>
@@ -182,15 +182,15 @@ export default function BoothScan() {
                 <div className="text-xl font-bold text-[#1a7d3a]">{money(res.monthlySave)}</div>
                 <div className="text-[11px] text-[#6e6e73]">~{money(res.yearlySave)}/ปี</div>
               </div>
-              <div className="rounded-xl bg-[#fff5ec] p-3">
-                <div className="text-[11px] text-[#F5821F]">คืนทุนประมาณ</div>
+              <div className="rounded-xl bg-[#f1f8e0] p-3">
+                <div className="text-[11px] text-[#0E1F31]">คืนทุนประมาณ</div>
                 <div className="text-xl font-bold text-[#1d1d1f]">{num(res.payback, 1)} ปี</div>
                 <div className="text-[11px] text-[#6e6e73]">ลด CO₂ ~{num(res.co2Year)} kg/ปี</div>
               </div>
             </div>
             <div className="mt-3">
-              <div className="flex justify-between text-[12px] text-[#6e6e73] mb-1"><span>โซลาร์ช่วยลดค่าไฟ</span><span className="text-[#F5821F] font-medium">~{res.cover}%</span></div>
-              <div className="h-3 rounded-full bg-[#f0f0f2] overflow-hidden"><div className="h-full bg-[#F5821F]" style={{ width: res.cover + "%" }} /></div>
+              <div className="flex justify-between text-[12px] text-[#6e6e73] mb-1"><span>โซลาร์ช่วยลดค่าไฟ</span><span className="text-[#0E1F31] font-medium">~{res.cover}%</span></div>
+              <div className="h-3 rounded-full bg-[#f0f0f2] overflow-hidden"><div className="h-full bg-[#B9ED3D]" style={{ width: res.cover + "%" }} /></div>
             </div>
             <div className="text-[12px] text-[#6e6e73] mt-3">🌳 เทียบเท่าปลูกต้นไม้ ~{num(res.trees)} ต้น/ปี</div>
             <p className="text-[11px] text-[#a1a1a6] mt-2">* ประเมินเบื้องต้นจากค่าไฟ อาจปรับตามการใช้จริงหน้างาน</p>
@@ -210,7 +210,7 @@ export default function BoothScan() {
                 className="flex-1 bg-[#1d1d1f] text-white rounded-xl py-2.5 text-sm font-semibold disabled:opacity-50">
                 {saved ? "บันทึกแล้ว ✓" : busy ? "กำลังบันทึก…" : "บันทึกข้อมูล"}
               </button>
-              <button onClick={saveImage} className="flex-1 border border-[#F5821F] text-[#F5821F] rounded-xl py-2.5 text-sm font-semibold">เซฟรูปผลประเมิน</button>
+              <button onClick={saveImage} className="flex-1 border border-[#0E1F31] text-[#0E1F31] rounded-xl py-2.5 text-sm font-semibold">เซฟรูปผลประเมิน</button>
             </div>
             {msg && <div className={`text-[13px] mt-2 ${saved ? "text-[#1a7d3a]" : "text-[#c0392b]"}`}>{msg}</div>}
             <button onClick={() => { setRes(null); setSaved(false); setMsg(""); }} className="w-full text-[12px] text-[#6e6e73] mt-3">← ประเมินใหม่</button>

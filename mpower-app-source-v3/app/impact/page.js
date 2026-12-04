@@ -24,7 +24,7 @@ export default async function ImpactPage() {
 
         <div className="mt-14 grid grid-cols-2 md:grid-cols-4 rounded-3xl overflow-hidden border border-[#e5e5ea] bg-[#e5e5ea] gap-px">
           {[
-            { n: fmt(INSTALLED.projects), l: "หลังคาที่ติดตั้ง", c: "text-[#1a3c6e]" },
+            { n: fmt(INSTALLED.projects), l: "หลังคาที่ติดตั้ง", c: "text-[#0E1F31]" },
             { n: im.gwhYr.toFixed(2), l: "GWh ต่อปี", c: "" },
             { n: fmt(im.tco2Yr), l: "ตัน CO₂ / ปี ที่ลด", c: "text-[#1a7d3a]" },
             { n: fmt(im.trees), l: "ต้นไม้เทียบเท่า / ปี", c: "text-[#1a7d3a]" },

@@ -7,7 +7,7 @@ export const CHANNELS = {
   Instagram: { label: "Instagram", tone: "#C13584", short: "IG" },
   TikTok: { label: "TikTok", tone: "#1d1d1f", short: "TT" },
   Google: { label: "Google", tone: "#EA4335", short: "G" },
-  Referral: { label: "แนะนำต่อ", tone: "#F5821F", short: "อ้างอิง" },
+  Referral: { label: "แนะนำต่อ", tone: "#0E1F31", short: "อ้างอิง" },
 };
 
 export const LEADS = [

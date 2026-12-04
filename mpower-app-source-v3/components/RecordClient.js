@@ -77,7 +77,7 @@ export default function RecordClient({ jobs = [], teams = [], configured, error 
       {error && <div className="card p-3 mb-4 text-sm text-[#c0392b]">อ่านข้อมูลไม่สำเร็จ: {error}</div>}
 
       <div className="card p-5 mb-4">
-        <button onClick={() => setOpen((o) => !o)} className="bg-[#F5821F] text-white rounded-lg px-4 py-2 text-sm font-semibold">
+        <button onClick={() => setOpen((o) => !o)} className="bg-[#B9ED3D] text-[#0E1F31] rounded-lg px-4 py-2 text-sm font-semibold">
           {open ? "ปิดฟอร์ม" : "+ เพิ่มงานติดตั้ง"}
         </button>
         {open && (

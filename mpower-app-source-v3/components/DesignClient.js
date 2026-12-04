@@ -131,12 +131,12 @@ export default function DesignClient({ panels = [], inverters = [], center }) {
     vertLayer.current.clearLayers();
     if (pts.length >= 2) {
       const line = pts.map((p) => [p.lat, p.lng]);
-      Ll.polygon(line, { color: "#F5821F", weight: 2, fillColor: "#F5821F", fillOpacity: 0.10 }).addTo(polyLayer.current);
+      Ll.polygon(line, { color: "#0E1F31", weight: 2, fillColor: "#0E1F31", fillOpacity: 0.10 }).addTo(polyLayer.current);
     }
     if (drawing) {
       pts.forEach((p, i) => {
         const icon = Ll.divIcon({
-          className: "", html: '<div style="width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #F5821F;box-shadow:0 1px 3px rgba(0,0,0,.4)"></div>',
+          className: "", html: '<div style="width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #0E1F31;box-shadow:0 1px 3px rgba(0,0,0,.4)"></div>',
           iconSize: [14, 14], iconAnchor: [7, 7],
         });
         const mk = Ll.marker([p.lat, p.lng], { icon, draggable: true }).addTo(vertLayer.current);
@@ -178,7 +178,7 @@ export default function DesignClient({ panels = [], inverters = [], center }) {
       // center drag handle
       const hicon = Ll.divIcon({
         className: "",
-        html: `<div style="width:26px;height:26px;border-radius:50%;background:${sel ? "#F5821F" : "rgba(0,0,0,.55)"};border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px">✥</div>`,
+        html: `<div style="width:26px;height:26px;border-radius:50%;background:${sel ? "#0E1F31" : "rgba(0,0,0,.55)"};border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px">✥</div>`,
         iconSize: [26, 26], iconAnchor: [13, 13],
       });
       const hm = Ll.marker([a.center.lat, a.center.lng], { icon: hicon, draggable: true, zIndexOffset: 1000 }).addTo(handleLayer.current);
@@ -341,7 +341,7 @@ export default function DesignClient({ panels = [], inverters = [], center }) {
           value={query} onChange={(e) => setQuery(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && search()}
           placeholder="ค้นหาที่อยู่ · วางพิกัด (13.88, 100.28) · วางลิงก์ Google Maps"
-          className="flex-1 rounded-xl border border-[#e8e8ed] px-3 py-2 text-sm outline-none focus:border-[#F5821F]"
+          className="flex-1 rounded-xl border border-[#e8e8ed] px-3 py-2 text-sm outline-none focus:border-[#0E1F31]"
         />
         <button onClick={search} disabled={searching} className="rounded-xl bg-[#1d1d1f] text-white text-sm px-4 font-medium disabled:opacity-50">
           {searching ? "…" : "ค้นหา"}
@@ -353,7 +353,7 @@ export default function DesignClient({ panels = [], inverters = [], center }) {
         <div className="flex gap-2 mb-3">
           {[["2d", "🗺️ แผนที่ 2D"], ["3d", "🧊 3D + เงา"]].map(([k, lb]) => (
             <button key={k} onClick={() => switchView(k)}
-              className={`rounded-xl px-4 py-1.5 text-[13px] font-medium border ${view === k ? "border-[#F5821F] bg-[#fff6ef] text-[#F5821F]" : "border-[#e8e8ed] text-[#6e6e73]"}`}>
+              className={`rounded-xl px-4 py-1.5 text-[13px] font-medium border ${view === k ? "border-[#0E1F31] bg-[#fff6ef] text-[#0E1F31]" : "border-[#e8e8ed] text-[#6e6e73]"}`}>
               {lb}
             </button>
           ))}
@@ -371,7 +371,7 @@ export default function DesignClient({ panels = [], inverters = [], center }) {
         <div ref={mapEl} style={{ height: "52vh", minHeight: 320, width: "100%" }} />
         <div className="absolute z-[500] left-3 top-3 flex gap-2 flex-wrap">
           {!drawing ? (
-            <button onClick={startDraw} className="rounded-full bg-[#F5821F] text-white text-sm px-4 py-2 font-semibold shadow-lg">
+            <button onClick={startDraw} className="rounded-full bg-[#B9ED3D] text-[#0E1F31] text-sm px-4 py-2 font-semibold shadow-lg">
               {hasRoof ? "วาดใหม่" : "＋ เริ่มวาดหลังคา"}
             </button>
           ) : (
@@ -403,7 +403,7 @@ export default function DesignClient({ panels = [], inverters = [], center }) {
 
       {!hasRoof && !drawing && (
         <div className="card p-5 text-center text-sm text-[#6e6e73]">
-          เลื่อนแผนที่ไปที่บ้านลูกค้า แล้วกด <b className="text-[#F5821F]">＋ เริ่มวาดหลังคา</b> แตะไปตามมุมหลังคา · เสร็จแล้ววางกรอบแผงเองได้
+          เลื่อนแผนที่ไปที่บ้านลูกค้า แล้วกด <b className="text-[#0E1F31]">＋ เริ่มวาดหลังคา</b> แตะไปตามมุมหลังคา · เสร็จแล้ววางกรอบแผงเองได้
         </div>
       )}
 
@@ -424,7 +424,7 @@ export default function DesignClient({ panels = [], inverters = [], center }) {
                 <div className="flex gap-2">
                   {[["pitched", "หลังคาลาด"], ["flat", "ดาดฟ้า (ตั้งแร็ค)"]].map(([k, lb]) => (
                     <button key={k} onClick={() => setRoofType(k)}
-                      className={`flex-1 rounded-xl border px-2 py-1.5 text-[13px] ${roofType === k ? "border-[#F5821F] bg-[#fff6ef] text-[#F5821F] font-semibold" : "border-[#e8e8ed] text-[#6e6e73]"}`}>
+                      className={`flex-1 rounded-xl border px-2 py-1.5 text-[13px] ${roofType === k ? "border-[#0E1F31] bg-[#fff6ef] text-[#0E1F31] font-semibold" : "border-[#e8e8ed] text-[#6e6e73]"}`}>
                       {lb}
                     </button>
                   ))}
@@ -436,10 +436,10 @@ export default function DesignClient({ panels = [], inverters = [], center }) {
                   <span className="text-[#6e6e73]">มุมเอียง</span>
                   <span className="font-semibold text-[#1d1d1f]">{tilt}°</span>
                 </div>
-                <input type="range" min="0" max="45" value={tilt} onChange={(e) => setTilt(+e.target.value)} className="w-full accent-[#F5821F]" />
+                <input type="range" min="0" max="45" value={tilt} onChange={(e) => setTilt(+e.target.value)} className="w-full accent-[#0E1F31]" />
                 <div className="flex gap-1 mt-1">
                   {[5, 10, 15, 20, 25].map((t) => (
-                    <button key={t} onClick={() => setTilt(t)} className={`text-[11px] rounded-md px-2 py-0.5 border ${tilt === t ? "border-[#F5821F] text-[#F5821F]" : "border-[#e8e8ed] text-[#6e6e73]"}`}>{t}°</button>
+                    <button key={t} onClick={() => setTilt(t)} className={`text-[11px] rounded-md px-2 py-0.5 border ${tilt === t ? "border-[#0E1F31] text-[#0E1F31]" : "border-[#e8e8ed] text-[#6e6e73]"}`}>{t}°</button>
                   ))}
                 </div>
               </div>
@@ -449,10 +449,10 @@ export default function DesignClient({ panels = [], inverters = [], center }) {
                   <span className="text-[#6e6e73]">ทิศ/แนววางแผง</span>
                   <span className="font-semibold text-[#1d1d1f]">{azimuthLabel(az)} · {az}°</span>
                 </div>
-                <input type="range" min="0" max="359" value={az} onChange={(e) => { setAz(+e.target.value); setAzLocked(true); }} className="w-full accent-[#F5821F]" />
+                <input type="range" min="0" max="359" value={az} onChange={(e) => { setAz(+e.target.value); setAzLocked(true); }} className="w-full accent-[#0E1F31]" />
                 <div className="flex gap-1 mt-1">
                   {[["ใต้", 180], ["ต.อ.", 90], ["ต.ต.", 270], ["เหนือ", 0]].map(([lb, v]) => (
-                    <button key={v} onClick={() => { setAz(v); setAzLocked(true); }} className={`text-[11px] rounded-md px-2 py-0.5 border ${az === v ? "border-[#F5821F] text-[#F5821F]" : "border-[#e8e8ed] text-[#6e6e73]"}`}>{lb}</button>
+                    <button key={v} onClick={() => { setAz(v); setAzLocked(true); }} className={`text-[11px] rounded-md px-2 py-0.5 border ${az === v ? "border-[#0E1F31] text-[#0E1F31]" : "border-[#e8e8ed] text-[#6e6e73]"}`}>{lb}</button>
                   ))}
                   <button onClick={() => setAzLocked(false)} className="text-[11px] rounded-md px-2 py-0.5 border border-[#e8e8ed] text-[#1d1d1f] ml-auto">↺ ระบบเดา</button>
                 </div>
@@ -475,7 +475,7 @@ export default function DesignClient({ panels = [], inverters = [], center }) {
                 <div className="text-[12px] text-[#6e6e73]">กรอกสเปคแผงเอง (ยังไม่มีในฐานอุปกรณ์)</div>
               )}
               <label className="flex items-center gap-2 text-[12px] text-[#6e6e73]">
-                <input type="checkbox" checked={manual} onChange={(e) => setManual(e.target.checked)} className="accent-[#F5821F]" />
+                <input type="checkbox" checked={manual} onChange={(e) => setManual(e.target.checked)} className="accent-[#0E1F31]" />
                 กรอกสเปคเอง
               </label>
               {manual ? (
@@ -500,7 +500,7 @@ export default function DesignClient({ panels = [], inverters = [], center }) {
                     const cnt = (layout.per.find((p) => p.id === a.id) || {}).count || 0;
                     return (
                       <button key={a.id} onClick={() => setSelId(a.id)}
-                        className={`text-[12px] rounded-lg px-2 py-1 border ${a.id === selId ? "border-[#F5821F] bg-[#fff6ef] text-[#F5821F] font-semibold" : "border-[#e8e8ed] text-[#6e6e73]"}`}>
+                        className={`text-[12px] rounded-lg px-2 py-1 border ${a.id === selId ? "border-[#0E1F31] bg-[#fff6ef] text-[#0E1F31] font-semibold" : "border-[#e8e8ed] text-[#6e6e73]"}`}>
                         กรอบ {i + 1} · {cnt} แผง
                       </button>
                     );
@@ -518,7 +518,7 @@ export default function DesignClient({ panels = [], inverters = [], center }) {
                   <div className="flex gap-1">
                     {[["portrait", "แนวตั้ง"], ["landscape", "แนวนอน"]].map(([k, lb]) => (
                       <button key={k} onClick={() => updateSel({ orientation: k })}
-                        className={`flex-1 text-[12px] rounded-lg border px-2 py-1 ${selArray.orientation === k ? "border-[#F5821F] text-[#F5821F] font-semibold" : "border-[#e8e8ed] text-[#6e6e73]"}`}>{lb}</button>
+                        className={`flex-1 text-[12px] rounded-lg border px-2 py-1 ${selArray.orientation === k ? "border-[#0E1F31] text-[#0E1F31] font-semibold" : "border-[#e8e8ed] text-[#6e6e73]"}`}>{lb}</button>
                     ))}
                   </div>
                   <div className="flex items-center justify-between text-[11px] text-[#6e6e73]">
@@ -550,7 +550,7 @@ export default function DesignClient({ panels = [], inverters = [], center }) {
               )}
               <div className="grid grid-cols-2 gap-2">
                 <label className="flex items-center gap-2 text-[12px] text-[#6e6e73]">
-                  <input type="checkbox" checked={invManual} onChange={(e) => setInvManual(e.target.checked)} className="accent-[#F5821F]" />
+                  <input type="checkbox" checked={invManual} onChange={(e) => setInvManual(e.target.checked)} className="accent-[#0E1F31]" />
                   กรอกเอง
                 </label>
                 {invManual && <NumIn label="AC (kW)/ตัว" value={invManKw} step="0.1" onChange={setInvManKw} />}
@@ -569,7 +569,7 @@ export default function DesignClient({ panels = [], inverters = [], center }) {
                 <div className="flex gap-1">
                   {[["ongrid", "ออนกริด"], ["hybrid", "ไฮบริด"], ["offgrid", "ออฟกริด"]].map(([k, lb]) => (
                     <button key={k} onClick={() => setSysType(k)}
-                      className={`flex-1 text-[12px] rounded-lg border px-1.5 py-1 ${sysType === k ? "border-[#F5821F] text-[#F5821F] font-semibold" : "border-[#e8e8ed] text-[#6e6e73]"}`}>{lb}</button>
+                      className={`flex-1 text-[12px] rounded-lg border px-1.5 py-1 ${sysType === k ? "border-[#0E1F31] text-[#0E1F31] font-semibold" : "border-[#e8e8ed] text-[#6e6e73]"}`}>{lb}</button>
                   ))}
                 </div>
               </div>
@@ -594,7 +594,7 @@ export default function DesignClient({ panels = [], inverters = [], center }) {
               <div className="text-[12px] text-[#6e6e73]">{num(layout.count)} แผง · {num(kwp)} kWp · DC/AC {dcac || "—"}</div>
             </div>
             <button onClick={calcProduction} disabled={loading || kwp <= 0}
-              className="w-full rounded-xl bg-[#F5821F] text-white text-sm py-2.5 font-semibold disabled:opacity-50">
+              className="w-full rounded-xl bg-[#B9ED3D] text-[#0E1F31] text-sm py-2.5 font-semibold disabled:opacity-50">
               {loading ? "กำลังคำนวณจากแดดจริง…" : "☀︎ คำนวณผลผลิต"}
             </button>
             {result ? (
@@ -606,7 +606,7 @@ export default function DesignClient({ panels = [], inverters = [], center }) {
                   </div>
                   {shadeFactor < 0.999 && (
                     <div className="text-center rounded-xl bg-[#fff6ef] py-2 mt-1">
-                      <div className="text-xl font-bold text-[#F5821F]">{num(annualNet)}</div>
+                      <div className="text-xl font-bold text-[#0E1F31]">{num(annualNet)}</div>
                       <div className="text-[11px] text-[#6e6e73]">kWh / ปี หลังหักเงา ({((1 - shadeFactor) * 100).toFixed(0)}% เสียเงา)</div>
                     </div>
                   )}
@@ -614,7 +614,7 @@ export default function DesignClient({ panels = [], inverters = [], center }) {
                   <button onClick={saveDesign} className="w-full rounded-xl border border-[#e8e8ed] text-[13px] py-2 font-medium text-[#1d1d1f] mt-2">
                     {saved ? "✓ บันทึกแล้ว" : "บันทึกดีไซน์"}
                   </button>
-                  {saved && <a href="/quote" className="block text-center text-[12px] text-[#F5821F] font-semibold mt-1">ไปทำใบเสนอราคา →</a>}
+                  {saved && <a href="/quote" className="block text-center text-[12px] text-[#0E1F31] font-semibold mt-1">ไปทำใบเสนอราคา →</a>}
                 </div>
                 {result.monthly && <MonthlyChart data={result.monthly} />}
               </div>
@@ -631,7 +631,7 @@ export default function DesignClient({ panels = [], inverters = [], center }) {
 function Metric({ label, value, big, accent }) {
   return (
     <div>
-      <div className={`font-bold ${big ? "text-xl" : "text-base"} ${accent ? "text-[#F5821F]" : "text-[#1d1d1f]"}`}>{value}</div>
+      <div className={`font-bold ${big ? "text-xl" : "text-base"} ${accent ? "text-[#0E1F31]" : "text-[#1d1d1f]"}`}>{value}</div>
       <div className="text-[11px] text-[#6e6e73]">{label}</div>
     </div>
   );
@@ -654,7 +654,7 @@ function NumIn({ label, value, onChange, step }) {
       <div className="text-[11px] text-[#6e6e73] mb-0.5">{label}</div>
       <input type="number" step={step || "1"} value={value}
         onChange={(e) => onChange(e.target.value === "" ? 0 : +e.target.value)}
-        className="w-full rounded-lg border border-[#e8e8ed] px-2 py-1.5 text-[13px] outline-none focus:border-[#F5821F]" />
+        className="w-full rounded-lg border border-[#e8e8ed] px-2 py-1.5 text-[13px] outline-none focus:border-[#0E1F31]" />
     </div>
   );
 }
@@ -664,7 +664,7 @@ function MonthlyChart({ data }) {
     <div className="flex items-end gap-1 h-28 pt-1">
       {data.map((v, i) => (
         <div key={i} className="flex-1 flex flex-col items-center gap-0.5">
-          <div className="w-full rounded-t bg-[#F5821F]" style={{ height: `${(v / mx) * 100}%`, minHeight: 2 }} title={`${MONTHS[i]}: ${v} kWh`} />
+          <div className="w-full rounded-t bg-[#B9ED3D]" style={{ height: `${(v / mx) * 100}%`, minHeight: 2 }} title={`${MONTHS[i]}: ${v} kWh`} />
           <div className="text-[8px] text-[#a1a1a6]">{MONTHS[i][0]}</div>
         </div>
       ))}

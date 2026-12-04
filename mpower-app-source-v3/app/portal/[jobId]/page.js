@@ -98,7 +98,7 @@ export default function JobDetail() {
     return (
       <div className="max-w-2xl mx-auto px-4 py-10 text-center">
         <div className="text-sm text-[#6e6e73] mb-3">ไม่พบงานนี้ หรือไม่ได้มอบหมายให้ทีมคุณ</div>
-        <Link href="/portal" className="text-[#F5821F] text-sm font-medium">← กลับหน้างานของฉัน</Link>
+        <Link href="/portal" className="text-[#0E1F31] text-sm font-medium">← กลับหน้างานของฉัน</Link>
       </div>
     );
   }
@@ -119,7 +119,7 @@ export default function JobDetail() {
       <div className="bg-white rounded-2xl border border-[#e8e8ed] p-4 mt-3">
         <div className="flex items-center gap-2">
           <span className="text-[11px] font-mono text-[#6e6e73]">{job.job_id}</span>
-          <span className="ml-auto text-[11px] px-2 py-0.5 rounded-full bg-[#fff5ec] text-[#F5821F] font-medium">{job.pea_status || "รอดำเนินการ"}</span>
+          <span className="ml-auto text-[11px] px-2 py-0.5 rounded-full bg-[#f1f8e0] text-[#0E1F31] font-medium">{job.pea_status || "รอดำเนินการ"}</span>
         </div>
         <div className="font-bold text-[#1d1d1f] text-lg mt-1">{job.customer_name || "—"}</div>
         <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 mt-3">
@@ -156,7 +156,7 @@ export default function JobDetail() {
                     </span>
                     <span className="text-[14px] text-[#1d1d1f]">{c.label}</span>
                     {!c.required && <span className="text-[10px] text-[#a1a1a6]">(ถ้ามี)</span>}
-                    <label className="ml-auto text-[12px] font-medium text-[#F5821F] border border-[#F5821F] rounded-lg px-3 py-1.5 cursor-pointer">
+                    <label className="ml-auto text-[12px] font-medium text-[#0E1F31] border border-[#0E1F31] rounded-lg px-3 py-1.5 cursor-pointer">
                       {uploading === c.key ? "กำลังอัป…" : (done ? "+ เพิ่ม" : "ถ่าย/อัปโหลด")}
                       <input type="file" accept="image/*" className="hidden"
                         disabled={uploading === c.key}
@@ -222,5 +222,5 @@ export default function JobDetail() {
 function statusCls(s) {
   if (s === "อนุมัติ") return "bg-[#eaf7ee] text-[#1a7d3a]";
   if (s === "ปฏิเสธ") return "bg-[#fdecec] text-[#c0392b]";
-  return "bg-[#fff5ec] text-[#F5821F]";
+  return "bg-[#f1f8e0] text-[#0E1F31]";
 }

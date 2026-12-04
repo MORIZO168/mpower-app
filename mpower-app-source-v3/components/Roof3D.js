@@ -332,11 +332,11 @@ export default function Roof3D({ pts, tilt = 15, az = 180, rects = [], center, r
         <div className="grid grid-cols-2 gap-4">
           <div>
             <div className="flex justify-between text-[12px] mb-1"><span className="text-[#6e6e73]">เดือน</span><span className="font-semibold">{MONTHS[month - 1]}</span></div>
-            <input type="range" min="1" max="12" value={month} onChange={(e) => setMonth(+e.target.value)} className="w-full accent-[#F5821F]" />
+            <input type="range" min="1" max="12" value={month} onChange={(e) => setMonth(+e.target.value)} className="w-full accent-[#0E1F31]" />
           </div>
           <div>
             <div className="flex justify-between text-[12px] mb-1"><span className="text-[#6e6e73]">เวลา</span><span className="font-semibold">{String(Math.floor(hour)).padStart(2, "0")}:{String(Math.round((hour % 1) * 60)).padStart(2, "0")}</span></div>
-            <input type="range" min="6" max="18" step="0.5" value={hour} onChange={(e) => { setPlaying(false); setHour(+e.target.value); }} className="w-full accent-[#F5821F]" />
+            <input type="range" min="6" max="18" step="0.5" value={hour} onChange={(e) => { setPlaying(false); setHour(+e.target.value); }} className="w-full accent-[#0E1F31]" />
           </div>
         </div>
       </div>
@@ -347,7 +347,7 @@ export default function Roof3D({ pts, tilt = 15, az = 180, rects = [], center, r
           <span className="font-semibold text-[#1d1d1f] text-sm">สิ่งกีดขวาง / เงา</span>
           <button onClick={() => addOb("tree")} className="text-[12px] rounded-lg border border-[#e8e8ed] px-3 py-1 font-medium">＋ ต้นไม้</button>
           <button onClick={() => addOb("building")} className="text-[12px] rounded-lg border border-[#e8e8ed] px-3 py-1 font-medium">＋ อาคารข้างเคียง</button>
-          <button onClick={analyze} disabled={computing} className="ml-auto text-[13px] rounded-lg bg-[#F5821F] text-white px-4 py-1.5 font-semibold disabled:opacity-50">
+          <button onClick={analyze} disabled={computing} className="ml-auto text-[13px] rounded-lg bg-[#B9ED3D] text-[#0E1F31] px-4 py-1.5 font-semibold disabled:opacity-50">
             {computing ? "กำลังวิเคราะห์…" : "วิเคราะห์เงาทั้งปี"}
           </button>
           {shade && <button onClick={resetColors} className="text-[12px] rounded-lg border border-[#e8e8ed] px-3 py-1">ล้างสี</button>}
@@ -356,7 +356,7 @@ export default function Roof3D({ pts, tilt = 15, az = 180, rects = [], center, r
         {obstacles.length > 0 && (
           <div className="flex gap-2 flex-wrap">
             {obstacles.map((o) => (
-              <button key={o.id} onClick={() => setSelId(o.id)} className={`text-[12px] rounded-lg px-2.5 py-1 border ${o.id === selId ? "border-[#F5821F] text-[#F5821F] font-semibold" : "border-[#e8e8ed] text-[#6e6e73]"}`}>
+              <button key={o.id} onClick={() => setSelId(o.id)} className={`text-[12px] rounded-lg px-2.5 py-1 border ${o.id === selId ? "border-[#0E1F31] text-[#0E1F31] font-semibold" : "border-[#e8e8ed] text-[#6e6e73]"}`}>
                 {o.type === "tree" ? "🌳" : "🏢"} {o.type === "tree" ? "ต้นไม้" : "อาคาร"}
               </button>
             ))}
@@ -375,7 +375,7 @@ export default function Roof3D({ pts, tilt = 15, az = 180, rects = [], center, r
         {shade && (
           <div className="text-[12px] text-[#6e6e73]">
             แผงรับแดดเฉลี่ย <b className="text-[#1d1d1f]">{(shade.factor * 100).toFixed(0)}%</b> ของท้องฟ้าโปร่ง —
-            <span className="text-[#F5821F] font-semibold">ส้ม=แดดเต็ม</span> · เหลือง=แดดอ่อน · <span className="text-[#1e5bd6] font-semibold">ฟ้า/น้ำเงิน=มุมอับ</span> · ผลผลิตหลังหักเงาแสดงในการ์ดผลผลิต
+            <span className="text-[#0E1F31] font-semibold">ส้ม=แดดเต็ม</span> · เหลือง=แดดอ่อน · <span className="text-[#1e5bd6] font-semibold">ฟ้า/น้ำเงิน=มุมอับ</span> · ผลผลิตหลังหักเงาแสดงในการ์ดผลผลิต
           </div>
         )}
         {!ready && <div className="text-[12px] text-[#6e6e73]">กำลังโหลดโมเดล 3 มิติ…</div>}
@@ -388,7 +388,7 @@ function Slider({ label, min, max, value, onChange }) {
   return (
     <div>
       <div className="flex justify-between text-[11px] mb-1"><span className="text-[#6e6e73]">{label}</span><span className="font-semibold text-[#1d1d1f]">{Math.round(value)}</span></div>
-      <input type="range" min={min} max={max} value={value} onChange={(e) => onChange(+e.target.value)} className="w-full accent-[#F5821F]" />
+      <input type="range" min={min} max={max} value={value} onChange={(e) => onChange(+e.target.value)} className="w-full accent-[#0E1F31]" />
     </div>
   );
 }

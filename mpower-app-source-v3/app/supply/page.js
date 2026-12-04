@@ -93,7 +93,7 @@ export default async function SupplyPage() {
 
       {/* ===== สต็อกนับจำนวน ===== */}
       <div className="card p-5 mb-4">
-        <div className="font-semibold mb-3 text-[#1a3c6e]">
+        <div className="font-semibold mb-3 text-[#0E1F31]">
           สต็อกแบบนับจำนวน — แผง / อุปกรณ์ทั่วไป
         </div>
         {stock.length === 0 ? (
@@ -141,7 +141,7 @@ export default async function SupplyPage() {
 
       {/* ===== อุปกรณ์รายชิ้น (serial) ===== */}
       <div className="card p-5 mb-4">
-        <div className="font-semibold mb-1 text-[#1a3c6e]">
+        <div className="font-semibold mb-1 text-[#0E1F31]">
           อุปกรณ์รายชิ้น (serial) — คงคลังที่ยังไม่ผูกโปรเจ็ค
         </div>
         <p className="text-xs text-[#8593a8] mb-3">
@@ -177,7 +177,7 @@ export default async function SupplyPage() {
 
       {/* ===== โครงสร้างราคา (อ้างอิง) ===== */}
       <div className="card p-5">
-        <div className="font-semibold mb-1 text-[#1a3c6e]">
+        <div className="font-semibold mb-1 text-[#0E1F31]">
           โครงสร้างราคา · ตัวอย่างระบบ 10 kW
         </div>
         <p className="text-xs text-[#8593a8] mb-3">
@@ -209,7 +209,7 @@ export default async function SupplyPage() {
             </tr>
             <tr>
               <td className="py-2 font-semibold">ราคาขาย</td>
-              <td className="text-right font-bold text-[#1a3c6e]">
+              <td className="text-right font-bold text-[#0E1F31]">
                 {baht(p.sell)}
               </td>
             </tr>

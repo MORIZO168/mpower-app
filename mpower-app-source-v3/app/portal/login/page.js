@@ -36,7 +36,7 @@ export default function PortalLogin() {
     <div className="min-h-screen flex items-center justify-center px-5">
       <div className="w-full max-w-sm">
         <div className="flex items-center gap-2.5 justify-center mb-6">
-          <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><g fill="#F5821F">
+          <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><g fill="#0E1F31">
             <path d="M11 8 h13 l-4 12 h-13 z" /><path d="M27 8 h13 l-4 12 h-13 z" />
             <path d="M8 24 h13 l-4 12 h-13 z" /><path d="M24 24 h13 l-4 12 h-13 z" /></g></svg>
           <div>
@@ -69,12 +69,12 @@ export default function PortalLogin() {
               </div>
               {err && <div className="text-[13px] text-[#c0392b]">{err}</div>}
               <button type="submit" disabled={busy}
-                className="w-full bg-[#F5821F] text-white rounded-xl py-2.5 text-sm font-semibold disabled:opacity-50">
+                className="w-full bg-[#B9ED3D] text-[#0E1F31] rounded-xl py-2.5 text-sm font-semibold disabled:opacity-50">
                 {busy ? "กำลังเข้าสู่ระบบ…" : "เข้าสู่ระบบ"}
               </button>
             </form>
           )}
-          <p className="text-[12px] text-[#6e6e73] mt-4 text-center">ยังไม่มีบัญชี? <Link href="/portal/register" className="text-[#F5821F] font-medium">สมัครใช้งาน</Link></p>
+          <p className="text-[12px] text-[#6e6e73] mt-4 text-center">ยังไม่มีบัญชี? <Link href="/portal/register" className="text-[#0E1F31] font-medium">สมัครใช้งาน</Link></p>
         </div>
       </div>
     </div>

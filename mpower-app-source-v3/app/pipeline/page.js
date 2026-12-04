@@ -40,7 +40,7 @@ export default function PipelinePage() {
               </div>
               <div className="space-y-2">
                 {items.map((j) => (
-                  <button key={j.id} onClick={() => setSel(j.id)} className="w-full text-left bg-white rounded-xl border border-[#ececed] p-3 hover:border-[#F5821F] transition">
+                  <button key={j.id} onClick={() => setSel(j.id)} className="w-full text-left bg-white rounded-xl border border-[#ececed] p-3 hover:border-[#0E1F31] transition">
                     <div className="text-[11px] text-[#a1a1a6]">{j.id}</div>
                     <div className="text-sm font-medium text-[#1d1d1f] mt-0.5">{j.customer}</div>
                     <div className="flex items-center justify-between mt-2">
@@ -74,7 +74,7 @@ function JobDetail({ job, onClose }) {
             <div className="text-[11px] text-[#a1a1a6]">{job.id}</div>
             <div className="text-lg font-bold text-[#1d1d1f]">{job.customer}</div>
           </div>
-          <span className="ml-auto text-[11px] px-2 py-0.5 rounded-full bg-[#fff5ec] text-[#F5821F] font-semibold">อยู่ขั้น: {job.stage}</span>
+          <span className="ml-auto text-[11px] px-2 py-0.5 rounded-full bg-[#f1f8e0] text-[#0E1F31] font-semibold">อยู่ขั้น: {job.stage}</span>
           <button onClick={onClose} className="text-[#a1a1a6] text-xl leading-none px-1">✕</button>
         </div>
 
@@ -87,14 +87,14 @@ function JobDetail({ job, onClose }) {
                 return (
                   <div key={st} className="flex items-center gap-3">
                     <div className="flex flex-col items-center">
-                      <div className={"w-5 h-5 rounded-full flex items-center justify-center text-[10px] " + (done ? "bg-[#1a7d3a] text-white" : current ? "bg-[#F5821F] text-white" : "bg-[#eef0f2] text-[#c7c9cd]")}>
+                      <div className={"w-5 h-5 rounded-full flex items-center justify-center text-[10px] " + (done ? "bg-[#1a7d3a] text-white" : current ? "bg-[#B9ED3D] text-[#0E1F31]" : "bg-[#eef0f2] text-[#c7c9cd]")}>
                         {done ? "✓" : current ? "●" : i + 1}
                       </div>
                       {i < PIPELINE_STAGES.length - 1 && <div className={"w-0.5 h-6 " + (done ? "bg-[#1a7d3a]" : "bg-[#eef0f2]")} />}
                     </div>
                     <div className={"text-sm pb-6 " + (current ? "font-semibold text-[#1d1d1f]" : done ? "text-[#6e6e73]" : "text-[#c7c9cd]")}>
                       {st}
-                      {current && <span className="ml-2 text-[11px] text-[#F5821F]">← ค้างอยู่ตรงนี้</span>}
+                      {current && <span className="ml-2 text-[11px] text-[#0E1F31]">← ค้างอยู่ตรงนี้</span>}
                     </div>
                   </div>
                 );
@@ -103,7 +103,7 @@ function JobDetail({ job, onClose }) {
           </div>
 
           {link && (
-            <Link href={link.href} className="block w-full text-center bg-[#F5821F] text-white rounded-xl py-3 text-sm font-semibold">
+            <Link href={link.href} className="block w-full text-center bg-[#B9ED3D] text-[#0E1F31] rounded-xl py-3 text-sm font-semibold">
               {link.label} →
             </Link>
           )}

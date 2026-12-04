@@ -19,7 +19,7 @@ const pct = (n) => (isFinite(n) ? (n * 100).toFixed(1) : "0") + "%";
 const ym = (d) => String(d ?? "").slice(0, 7);
 
 function Kpi({ label, value, sub, tone }) {
-  const c = tone === "ok" ? "text-[#1a7d3a]" : tone === "orange" ? "text-[#F5821F]" : tone === "bad" ? "text-[#c0392b]" : "text-[#1d1d1f]";
+  const c = tone === "ok" ? "text-[#1a7d3a]" : tone === "orange" ? "text-[#0E1F31]" : tone === "bad" ? "text-[#c0392b]" : "text-[#1d1d1f]";
   return (
     <div className="card p-4">
       <div className={`text-2xl font-bold ${c}`}>{value}</div>
@@ -111,7 +111,7 @@ export default async function FinancePage() {
                       <td className="text-right">{Math.round(v.rev).toLocaleString()}</td>
                       <td className="text-right text-[#6e6e73]">{Math.round(v.cost).toLocaleString()}</td>
                       <td className="text-right font-medium text-[#1a7d3a]">{Math.round(g).toLocaleString()}</td>
-                      <td className="text-right text-[#F5821F]">{pct(v.rev ? g / v.rev : 0)}</td>
+                      <td className="text-right text-[#0E1F31]">{pct(v.rev ? g / v.rev : 0)}</td>
                     </tr>
                   );
                 })}
@@ -120,7 +120,7 @@ export default async function FinancePage() {
                   <td className="text-right">{Math.round(totRev).toLocaleString()}</td>
                   <td className="text-right">{Math.round(totCost).toLocaleString()}</td>
                   <td className="text-right text-[#1a7d3a]">{Math.round(gp).toLocaleString()}</td>
-                  <td className="text-right text-[#F5821F]">{pct(margin)}</td>
+                  <td className="text-right text-[#0E1F31]">{pct(margin)}</td>
                 </tr>
               </tbody>
             </table>
@@ -136,7 +136,7 @@ export default async function FinancePage() {
               {monthRows.map(([m, v]) => (
                 <div key={m} className="flex items-center gap-2 text-xs">
                   <span className="w-16 text-[#6e6e73]">{m}</span>
-                  <div className="flex-1 h-4 rounded bg-[#f0f0f2] overflow-hidden"><div className="h-full bg-[#F5821F]" style={{ width: (v.rev / maxRev) * 100 + "%" }} /></div>
+                  <div className="flex-1 h-4 rounded bg-[#f0f0f2] overflow-hidden"><div className="h-full bg-[#B9ED3D]" style={{ width: (v.rev / maxRev) * 100 + "%" }} /></div>
                   <span className="w-16 text-right text-[#1d1d1f]">{Math.round(v.rev / 1000)}k</span>
                 </div>
               ))}
@@ -171,7 +171,7 @@ export default async function FinancePage() {
                     <td className="text-right">{Math.round(j.rev).toLocaleString()}</td>
                     <td className="text-right text-[#6e6e73]">{Math.round(j.cost).toLocaleString()}</td>
                     <td className="text-right font-medium text-[#1a7d3a]">{Math.round(profit).toLocaleString()}</td>
-                    <td className="text-right text-[#F5821F]">{pct(j.rev ? profit / j.rev : 0)}</td>
+                    <td className="text-right text-[#0E1F31]">{pct(j.rev ? profit / j.rev : 0)}</td>
                   </tr>
                 );
               })}

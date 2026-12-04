@@ -12,7 +12,7 @@ export default function HandoverPage() {
 
       <div className="grid md:grid-cols-2 gap-4">
         <div className="card p-5">
-          <div className="font-semibold text-[#1a3c6e] mb-3">ข้อมูลระบบ (as-built)</div>
+          <div className="font-semibold text-[#0E1F31] mb-3">ข้อมูลระบบ (as-built)</div>
           <table className="w-full text-sm"><tbody>
             <Row k="ลูกค้า" v={JOB.customer} />
             <Row k="ขนาดระบบ" v={`${JOB.kw} kWp`} />
@@ -25,14 +25,14 @@ export default function HandoverPage() {
         </div>
 
         <div className="card p-5">
-          <div className="font-semibold text-[#1a3c6e] mb-3">การรับประกัน</div>
+          <div className="font-semibold text-[#0E1F31] mb-3">การรับประกัน</div>
           <table className="w-full text-sm"><tbody>
             <Row k="แผงโซลาร์" v="25 ปี (ประสิทธิภาพ)" />
             <Row k="อินเวอร์เตอร์" v="ตามผู้ผลิต Atmoce" />
             <Row k="งานติดตั้ง" v="รับประกันฝีมือ" />
             <Row k="ล้างแผง" v="ฟรี 3 ปี (โดยทีมซับ)" />
           </tbody></table>
-          <div className="font-semibold text-[#1a3c6e] mt-4 mb-2">ผลทดสอบ commissioning</div>
+          <div className="font-semibold text-[#0E1F31] mt-4 mb-2">ผลทดสอบ commissioning</div>
           <table className="w-full text-sm"><tbody>
             <Row k="แรงดัน string" v="ผ่านเกณฑ์" />
             <Row k="ค่าฉนวน (insulation)" v="ผ่าน" />
@@ -42,7 +42,7 @@ export default function HandoverPage() {
       </div>
 
       <div className="card p-5 mt-4">
-        <div className="font-semibold text-[#1a3c6e] mb-3">ภาพประกอบ + การเซ็นรับ</div>
+        <div className="font-semibold text-[#0E1F31] mb-3">ภาพประกอบ + การเซ็นรับ</div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
           {["หลังคา","อินเวอร์เตอร์","ตู้ไฟ/เบรกเกอร์","มิเตอร์"].map((x) => (
             <div key={x} className="aspect-video bg-[#f6f8fc] rounded-lg flex items-center justify-center text-xs text-[#8593a8]">{x}</div>
@@ -55,7 +55,7 @@ export default function HandoverPage() {
       </div>
 
       <div className="flex items-center gap-3 mt-4">
-        <button className="bg-[#1a3c6e] text-white rounded-lg px-6 py-2.5 text-sm font-semibold">สร้างชุดส่งมอบ PDF</button>
+        <button className="bg-[#0E1F31] text-white rounded-lg px-6 py-2.5 text-sm font-semibold">สร้างชุดส่งมอบ PDF</button>
         <span className="text-xs text-[#8593a8]">รวม as-built + รับประกัน + คู่มือ + สเปก + ภาพ (ต่อจริงเฟสถัดไป)</span>
       </div>
     </div>

@@ -1,43 +1,52 @@
-@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Prompt:wght@300;400;500;600;700;800&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* ===== MPower Solar — brand tokens (OWN YOUR ENERGY.) ===== */
 :root {
-  --brand: #F5821F;   /* ส้ม M Power */
-  --ink: #1d1d1f;     /* ดำนุ่ม Apple */
-  --muted: #6e6e73;
-  --line: #e8e8ed;
+  --navy: #0E1F31;      /* Midnight Blue */
+  --navy-deep: #0C1B2C;
+  --lime: #B9ED3D;      /* Electric Lime */
+  --grey: #F2F2F2;
+  --steel: #6F93B5;
+  --ink: #1b2733;
+  --muted: #5d6b79;
+  --line: #dfe4e9;
 }
 
 html, body {
   padding: 0;
   margin: 0;
-  background: #f5f5f7;
-  color: #1d1d1f;
-  font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, 'SF Pro', Segoe UI, Roboto, sans-serif;
+  background: var(--grey);
+  color: var(--ink);
+  font-family: 'Prompt', 'Sarabun', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-
 * { box-sizing: border-box; }
+.font-brand { font-family: 'Montserrat', 'Prompt', sans-serif; letter-spacing: 0.14em; text-transform: uppercase; }
 
 @layer components {
-  .card { @apply bg-white border border-[#e8e8ed] rounded-2xl; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+  .card { @apply bg-white border border-[#dfe4e9]; border-radius: 2px; }
   .pill { @apply inline-block px-2.5 py-0.5 rounded-full text-xs font-medium; }
   .pill-ok { @apply bg-[#eafaf0] text-[#1a7d3a]; }
   .pill-warn { @apply bg-[#fff2e6] text-[#c86a1a]; }
   .pill-bad { @apply bg-[#fdeaea] text-[#c0392b]; }
-  .pill-mut { @apply bg-[#f0f0f2] text-[#6e6e73]; }
+  .pill-mut { @apply bg-[#eceff2] text-[#5d6b79]; }
 }
 
-/* ===== ธีม ขาว-เทา-ส้ม minimal — override สีเดิมทั้งแอป ===== */
-.text-\[\#1a3c6e\], .text-\[\#1f2a44\] { color: #1d1d1f !important; }
-.text-\[\#4da3ff\] { color: #F5821F !important; }
-.bg-\[\#1a3c6e\] { background-color: #F5821F !important; }
-.hover\:bg-\[\#153154\]:hover, .hover\:bg-\[\#12345f\]:hover { background-color: #d96f0f !important; }
-.bg-\[\#4da3ff\] { background-color: #F5821F !important; }
-.border-\[\#4da3ff\] { border-color: #F5821F !important; }
-.text-\[\#5a6a86\] { color: #6e6e73 !important; }
-.text-\[\#8593a8\] { color: #86868b !important; }
-.accent-\[\#1a3c6e\] { accent-color: #F5821F !important; }
-.border-l-4.border-\[\#1a3c6e\] { border-color: #F5821F !important; }
+/* มุมเหลี่ยมตามแบรนด์ — ครอบทั้งแอป (วงกลม/pill ยังคงเดิม) */
+.rounded, .rounded-md, .rounded-lg, .rounded-xl, .rounded-2xl, .rounded-3xl { border-radius: 2px !important; }
+
+/* ปุ่มหลัก = Lime พื้นเข้ม ตัวอักษร Navy */
+.bg-\[\#B9ED3D\] { color: var(--navy); }
+.bg-\[\#B9ED3D\].text-white { color: var(--navy) !important; }
+
+/* สีที่หลงเหลือจากธีมเดิมของบางหน้า */
+.text-\[\#5a6a86\] { color: #5d6b79 !important; }
+.text-\[\#8593a8\] { color: #8a97a4 !important; }
+.text-\[\#6e6e73\] { color: #5d6b79 !important; }
+.bg-\[\#f5f5f7\] { background-color: var(--grey) !important; }
+.border-\[\#e8e8ed\], .border-\[\#d2d2d7\] { border-color: var(--line) !important; }
+
+@media print { .print\:hidden { display: none !important; } }

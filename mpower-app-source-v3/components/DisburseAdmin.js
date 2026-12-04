@@ -7,7 +7,7 @@ const FILTERS = ["รออนุมัติ", "อนุมัติ", "ปฏ
 function badge(s) {
   if (s === "อนุมัติ") return "bg-[#eaf7ee] text-[#1a7d3a]";
   if (s === "ปฏิเสธ") return "bg-[#fdecec] text-[#c0392b]";
-  return "bg-[#fff5ec] text-[#F5821F]";
+  return "bg-[#f1f8e0] text-[#0E1F31]";
 }
 
 export default function DisburseAdmin({ rows: initial = [], configured, error }) {
@@ -52,7 +52,7 @@ export default function DisburseAdmin({ rows: initial = [], configured, error })
       {msg && <div className="card p-3 mb-4 text-sm text-[#c0392b]">{msg}</div>}
 
       <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-4">
-        <div className="card p-4"><div className="text-2xl font-bold text-[#F5821F]">{pending.length}</div><div className="text-xs text-[#6e6e73] mt-0.5">คำขอรออนุมัติ</div></div>
+        <div className="card p-4"><div className="text-2xl font-bold text-[#0E1F31]">{pending.length}</div><div className="text-xs text-[#6e6e73] mt-0.5">คำขอรออนุมัติ</div></div>
         <div className="card p-4"><div className="text-2xl font-bold text-[#1d1d1f]">{baht(pendingSum)}</div><div className="text-xs text-[#6e6e73] mt-0.5">ยอดรออนุมัติรวม</div></div>
         <div className="card p-4"><div className="text-2xl font-bold text-[#1a7d3a]">{rows.filter((r) => r.Status === "อนุมัติ").length}</div><div className="text-xs text-[#6e6e73] mt-0.5">อนุมัติแล้ว</div></div>
       </div>

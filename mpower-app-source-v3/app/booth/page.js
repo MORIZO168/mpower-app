@@ -111,7 +111,7 @@ export default function BoothPage() {
   const canStep0 = f.name.trim() && f.phone.trim() && f.consent;
   const canStep1 = rows.length > 0 && sm.total > 0 && f.timeframe;
   const inCls = "w-full px-3 py-2.5 border border-[#d2d2d7] rounded-xl text-base bg-white";
-  const btnPick = (on) => "w-full text-left px-4 py-3 rounded-xl border text-base transition " + (on ? "border-[#F5821F] bg-[#fff5ec] font-semibold text-[#1d1d1f]" : "border-[#e2e2e7] bg-white text-[#1d1d1f]");
+  const btnPick = (on) => "w-full text-left px-4 py-3 rounded-xl border text-base transition " + (on ? "border-[#0E1F31] bg-[#f1f8e0] font-semibold text-[#1d1d1f]" : "border-[#e2e2e7] bg-white text-[#1d1d1f]");
 
   function Timeline({ r }) {
     const onDown = (i) => (e) => { e.preventDefault(); const val = r.hours[i] ? 0 : 1; paint.current = { active: true, val, key: r.key }; applyPaint(r.key, i, val); };
@@ -120,7 +120,7 @@ export default function BoothPage() {
       <div className="overflow-x-auto -mx-1 px-1">
         <div className="flex gap-[2px] select-none min-w-[560px]" style={{ touchAction: "none" }} onPointerMove={onMove} onTouchMove={onMove}>
           {r.hours.map((on, i) => (
-            <div key={i} data-h={i} onPointerDown={onDown(i)} className={"flex-1 min-w-[22px] h-8 rounded-[3px] flex items-center justify-center text-[9px] cursor-pointer " + (on ? "bg-[#F5821F] text-white" : "bg-[#eef0f2] text-[#c7c9cd]")}>{i}</div>
+            <div key={i} data-h={i} onPointerDown={onDown(i)} className={"flex-1 min-w-[22px] h-8 rounded-[3px] flex items-center justify-center text-[9px] cursor-pointer " + (on ? "bg-[#B9ED3D] text-[#0E1F31]" : "bg-[#eef0f2] text-[#c7c9cd]")}>{i}</div>
           ))}
         </div>
       </div>
@@ -160,7 +160,7 @@ export default function BoothPage() {
   return (
     <div className="fixed inset-0 z-50 bg-[#f5f5f7] overflow-auto">
       <div className="bg-[#1d1d1f] text-white px-5 py-3 flex items-center gap-3">
-        <div className="w-8 h-8 rounded-lg bg-[#F5821F] flex items-center justify-center font-bold">M</div>
+        <div className="w-8 h-8 rounded-lg bg-[#B9ED3D] flex items-center justify-center font-bold">M</div>
         <div className="leading-tight">
           <div className="font-bold text-sm">M POWER NATURE ENERGY 168</div>
           <div className="text-[11px] text-[#a1a1a6]">ประเมินโซลาร์ฟรี · รู้ผลไว</div>
@@ -171,7 +171,7 @@ export default function BoothPage() {
       <div className={"mx-auto px-5 py-6 " + (step === 1 ? "max-w-3xl" : "max-w-md")}>
         {step < 3 && (
           <div className="flex items-center gap-2 mb-6">
-            {[0, 1, 2].map((i) => <div key={i} className={"h-1.5 flex-1 rounded-full " + (i <= step ? "bg-[#F5821F]" : "bg-[#e2e2e7]")} />)}
+            {[0, 1, 2].map((i) => <div key={i} className={"h-1.5 flex-1 rounded-full " + (i <= step ? "bg-[#B9ED3D]" : "bg-[#e2e2e7]")} />)}
           </div>
         )}
 
@@ -190,7 +190,7 @@ export default function BoothPage() {
               <input type="checkbox" checked={f.consent} onChange={(e) => upd("consent", e.target.checked)} className="mt-1 w-4 h-4" />
               <span>ยินยอมให้ M Power เก็บข้อมูลและติดต่อกลับเพื่อเสนอบริการ (PDPA)</span>
             </label>
-            <button onClick={() => setStep(1)} disabled={!canStep0} className="w-full bg-[#F5821F] text-white rounded-xl py-3.5 text-base font-semibold disabled:opacity-40">ถัดไป — ทำ Load Profile</button>
+            <button onClick={() => setStep(1)} disabled={!canStep0} className="w-full bg-[#B9ED3D] text-[#0E1F31] rounded-xl py-3.5 text-base font-semibold disabled:opacity-40">ถัดไป — ทำ Load Profile</button>
           </div>
         )}
 
@@ -206,13 +206,13 @@ export default function BoothPage() {
 
             <div className="bg-white rounded-2xl p-3 border border-[#ececed]">
               <div className="text-[12px] text-[#6e6e73] mb-2">+ เพิ่มแอร์ (BTU)</div>
-              <div className="flex flex-wrap gap-2 mb-3">{AC_PRESETS.map((b) => <button key={b} onClick={() => setRows((s) => [...s, acRow(b)])} className="text-[13px] px-3 py-1.5 rounded-lg border border-[#ffd9b8] bg-[#fff8f1] text-[#F5821F] font-semibold">{b.toLocaleString()} BTU</button>)}</div>
+              <div className="flex flex-wrap gap-2 mb-3">{AC_PRESETS.map((b) => <button key={b} onClick={() => setRows((s) => [...s, acRow(b)])} className="text-[13px] px-3 py-1.5 rounded-lg border border-[#ffd9b8] bg-[#fff8f1] text-[#0E1F31] font-semibold">{b.toLocaleString()} BTU</button>)}</div>
               <div className="flex gap-2">
                 <select value={pick} onChange={(e) => setPick(e.target.value)} className="flex-1 px-2 py-2 border border-[#d2d2d7] rounded-lg text-sm bg-white">
                   <option value="">เลือกเครื่องใช้ไฟฟ้า…</option>
                   {["ครัว", "ซักล้าง", "อื่นๆ", "ธุรกิจ"].map((g) => <optgroup key={g} label={g}>{CATALOG.filter((c) => c.grp === g).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</optgroup>)}
                 </select>
-                <button onClick={addApp} className="bg-[#F5821F] text-white rounded-lg px-4 py-1.5 text-sm font-semibold shrink-0">เพิ่ม</button>
+                <button onClick={addApp} className="bg-[#B9ED3D] text-[#0E1F31] rounded-lg px-4 py-1.5 text-sm font-semibold shrink-0">เพิ่ม</button>
               </div>
             </div>
 
@@ -224,12 +224,12 @@ export default function BoothPage() {
 
             <div>
               <div className="text-[13px] text-[#6e6e73] mb-2">คิดจะติดตั้งเมื่อไหร่? *</div>
-              <div className="grid grid-cols-3 gap-2">{TIMEFRAMES.map((t) => <button key={t.v} onClick={() => upd("timeframe", t.v)} className={"px-2 py-2.5 rounded-xl border text-sm " + (f.timeframe === t.v ? "border-[#F5821F] bg-[#fff5ec] font-semibold" : "border-[#e2e2e7] bg-white text-[#6e6e73]")}>{t.v}</button>)}</div>
+              <div className="grid grid-cols-3 gap-2">{TIMEFRAMES.map((t) => <button key={t.v} onClick={() => upd("timeframe", t.v)} className={"px-2 py-2.5 rounded-xl border text-sm " + (f.timeframe === t.v ? "border-[#0E1F31] bg-[#f1f8e0] font-semibold" : "border-[#e2e2e7] bg-white text-[#6e6e73]")}>{t.v}</button>)}</div>
             </div>
 
             <div className="flex gap-2">
               <button onClick={() => setStep(0)} className="px-5 py-3.5 rounded-xl border border-[#d2d2d7] text-base text-[#6e6e73]">ย้อนกลับ</button>
-              <button onClick={() => setStep(2)} disabled={!canStep1} className="flex-1 bg-[#F5821F] text-white rounded-xl py-3.5 text-base font-semibold disabled:opacity-40">ดูผลประเมิน</button>
+              <button onClick={() => setStep(2)} disabled={!canStep1} className="flex-1 bg-[#B9ED3D] text-[#0E1F31] rounded-xl py-3.5 text-base font-semibold disabled:opacity-40">ดูผลประเมิน</button>
             </div>
           </div>
         )}
@@ -256,8 +256,8 @@ export default function BoothPage() {
                   <div className="text-right"><div className="text-[11px] text-[#6e6e73]">ประหยัด</div><div className="font-bold text-[#1a7d3a]">~{money(recN.monthlySave)} ฿/ด</div></div>
                 </div>
               </div>
-              <div className="bg-white rounded-2xl p-4 border-2 border-[#F5821F]">
-                <div className="flex items-center gap-2"><span className="text-[11px] px-2 py-0.5 rounded-full bg-[#fff5ec] text-[#F5821F] font-semibold">มีแบต (สำรองไฟ)</span></div>
+              <div className="bg-white rounded-2xl p-4 border-2 border-[#0E1F31]">
+                <div className="flex items-center gap-2"><span className="text-[11px] px-2 py-0.5 rounded-full bg-[#f1f8e0] text-[#0E1F31] font-semibold">มีแบต (สำรองไฟ)</span></div>
                 <div className="text-xl font-bold text-[#1d1d1f] mt-1">{pkgB.name} + แบต {recB.battKwh} kWh</div>
                 <div className="text-[12px] text-[#6e6e73]">{pkgB.kwp} kWp · {pkgB.panels} แผง · มีไฟใช้ตอนไฟดับ</div>
                 <div className="flex items-end justify-between mt-2">
@@ -268,7 +268,7 @@ export default function BoothPage() {
             </div>
 
             <p className="text-[11px] text-[#a1a1a6]">ตัวเลขเป็นการประเมินเบื้องต้นจาก Load Profile · ราคา/ผลจริงต้องสำรวจหน้างานและออกแบบก่อน</p>
-            <button onClick={submit} disabled={busy} className="w-full bg-[#F5821F] text-white rounded-xl py-3.5 text-base font-semibold disabled:opacity-50">{busy ? "กำลังบันทึก…" : "ให้ทีมติดต่อนัดสำรวจ (ฟรี)"}</button>
+            <button onClick={submit} disabled={busy} className="w-full bg-[#B9ED3D] text-[#0E1F31] rounded-xl py-3.5 text-base font-semibold disabled:opacity-50">{busy ? "กำลังบันทึก…" : "ให้ทีมติดต่อนัดสำรวจ (ฟรี)"}</button>
             <button onClick={() => setStep(1)} className="w-full text-[13px] text-[#6e6e73] py-1">ย้อนกลับแก้ Load Profile</button>
           </div>
         )}
@@ -278,7 +278,7 @@ export default function BoothPage() {
             <div className="w-16 h-16 rounded-full bg-[#e8f7ee] mx-auto flex items-center justify-center text-3xl">✓</div>
             <h1 className="text-2xl font-bold text-[#1d1d1f]">ขอบคุณครับ!</h1>
             <p className="text-sm text-[#6e6e73]">ทีม M Power จะติดต่อกลับเพื่อนัดสำรวจหน้างานฟรี 🙏</p>
-            {note && <p className="text-[12px] text-[#F5821F]">{note}</p>}
+            {note && <p className="text-[12px] text-[#0E1F31]">{note}</p>}
             <button onClick={reset} className="w-full bg-[#1d1d1f] text-white rounded-xl py-3.5 text-base font-semibold mt-4">เริ่มคนถัดไป</button>
           </div>
         )}

@@ -29,8 +29,8 @@ export default function LoadProfileChart({ hours = [], kwp = 0, height = 150, sh
     <div>
       <svg viewBox={"0 0 " + W + " " + H} width="100%" height={H} preserveAspectRatio="none" style={{ display: "block" }}>
         <line x1="0" y1={H - 0.5} x2={W} y2={H - 0.5} stroke="#e8e8ed" strokeWidth="1" />
-        <path d={areaPath(prod)} fill="#F5821F" fillOpacity="0.18" />
-        <path d={linePath(prod)} fill="none" stroke="#F5821F" strokeWidth="2.5" strokeLinejoin="round" />
+        <path d={areaPath(prod)} fill="#0E1F31" fillOpacity="0.18" />
+        <path d={linePath(prod)} fill="none" stroke="#0E1F31" strokeWidth="2.5" strokeLinejoin="round" />
         <path d={areaPath(cons)} fill="#1d1d1f" fillOpacity="0.08" />
         <path d={linePath(cons)} fill="none" stroke="#1d1d1f" strokeWidth="2" strokeLinejoin="round" />
       </svg>
@@ -39,7 +39,7 @@ export default function LoadProfileChart({ hours = [], kwp = 0, height = 150, sh
       </div>
       {showLegend && (
         <div className="flex items-center gap-4 mt-2 text-[12px]">
-          <span className="flex items-center gap-1.5"><span className="w-3 h-1.5 rounded-full bg-[#F5821F]" /> ผลิตจากแดด</span>
+          <span className="flex items-center gap-1.5"><span className="w-3 h-1.5 rounded-full bg-[#B9ED3D]" /> ผลิตจากแดด</span>
           <span className="flex items-center gap-1.5"><span className="w-3 h-1.5 rounded-full bg-[#1d1d1f]" /> การใช้ไฟของคุณ</span>
         </div>
       )}
