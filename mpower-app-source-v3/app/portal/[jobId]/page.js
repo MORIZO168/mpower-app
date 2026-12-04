@@ -110,6 +110,16 @@ export default function JobDetail() {
     ["แบตเตอรี่", job.battery_kwh && `${job.battery_kwh} kWh`],
     ["แผง", [job.panel_model, job.panel_qty && `x${job.panel_qty}`].filter(Boolean).join(" ")],
     ["อินเวอร์เตอร์", job.inverter_model], ["ติดตั้ง", String(job.actual_install_date || "").slice(0, 10)],
+    // จากผลสำรวจหน้างาน
+    ["ที่อยู่", job.address], ["พิกัด", job.gps], ["ผู้ติดต่อหน้างาน", job.site_contact],
+    ["การไฟฟ้า", job.utility], ["มิเตอร์", job.meter_size], ["ช่องว่างตู้ MDB", job.mdb_free_slots && `${job.mdb_free_slots} ช่อง`],
+    ["ระยะ MDB→มิเตอร์", job.mdb_to_meter_m && `${job.mdb_to_meter_m} ม.`],
+    ["สาย DC", job.dc_cable_m && `${job.dc_cable_m} ม.`], ["สาย AC", job.ac_cable_m && `${job.ac_cable_m} ม.`],
+    ["หลังคา", [job.roof_type, job.roof_direction, job.roof_tilt].filter(Boolean).join(" · ")],
+    ["จุดวางอินเวอร์เตอร์", job.inverter_spot], ["จุดวางแบตเตอรี่", job.battery_spot],
+    ["กราวด์", [job.grounding, job.ground_note].filter(Boolean).join(" · ")],
+    ["จำนวนชั้น", job.floors], ["การเข้าถึง", job.site_access], ["เงา/สิ่งกีดขวาง", job.shading], ["เน็ตหน้างาน", job.wifi],
+    ["หมายเหตุสำรวจ", job.survey_note],
   ].filter(([, v]) => v);
 
   return (
